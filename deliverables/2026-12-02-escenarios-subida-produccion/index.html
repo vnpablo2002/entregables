@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaTRix · Escenarios de Subida a Producción</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/styles/nter/logos/nter-symbol.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Sora:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles/nter/nter-tokens.css">
+  <link rel="stylesheet" href="../../assets/styles/nter/nter-components.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="../../assets/styles/nter/nter-components.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="nds-header">
+    <div class="nds-container nds-header__bar">
+      <a class="nds-logo" href="../../index.html">
+        <img src="../../assets/styles/nter/logos/nter-color-on-light.svg" alt="Nter">
+      </a>
+      <nav aria-label="Principal">
+        <ul class="nds-header__nav">
+          <li><a class="nds-header__link" href="#escenarios">Escenarios</a></li>
+          <li><a class="nds-header__link" href="#contexto">Avances y transversales</a></li>
+        </ul>
+      </nav>
+      <div class="nds-header__tools">
+        <a class="nds-btn nds-btn--outline nds-btn--sm" href="../../index.html">Volver al Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="nds-container doc-main">
+    <nav class="nds-breadcrumbs" aria-label="breadcrumb">
+      <ol>
+        <li><a href="../../index.html">Hub de Entregables</a></li>
+        <li><span aria-current="page">DaTRix · Escenarios de Subida a Producción</span></li>
+      </ol>
+    </nav>
+
+    <section class="nds-heading nds-heading--split">
+      <div class="nds-heading__group">
+        <span class="nds-eyebrow">Propuesta de despliegue · DaTRix</span>
+        <h1 class="nds-heading__title">Escenarios de Subida a Producción</h1>
+      </div>
+      <div class="nds-heading__group">
+        <p class="nds-heading__text">Comparativa interactiva entre lanzar DaTRix productivo en <strong>PRE</strong> o con separación completa <strong>DEV / PRE / PRO</strong>. Haz clic en cualquier punto para abrir su tarjeta flotante con la valoración técnica, diferencias entre escenarios y preguntas pendientes.</p>
+        <div class="nds-heading__actions">
+          <a class="nds-btn nds-btn--primary" href="#escenarios">Explorar escenarios
+            <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-label="Métricas de la propuesta">
+      <div class="nds-facts">
+        <div class="nds-fact nds-fact--metric">
+          <span class="nds-fact__number">2</span>
+          <span class="nds-fact__label">Escenarios planteados (PRE vs PRO)</span>
+        </div>
+        <div class="nds-fact nds-fact--metric">
+          <span class="nds-fact__number">17</span>
+          <span class="nds-fact__label">Puntos con ficha flotante interactiva</span>
+        </div>
+        <div class="nds-fact nds-fact--metric">
+          <span class="nds-fact__number">5</span>
+          <span class="nds-fact__label">Bloques de trabajo (A – E)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="escenarios">
+      <div class="doc-section__header">
+        <div>
+          <span class="nds-eyebrow">Haz clic en cada punto para ver el detalle</span>
+          <h2 class="nds-heading__title">Comparativa de escenarios</h2>
+        </div>
+        <div class="doc-legend" aria-label="Leyenda de etiquetas">
+          <span class="nds-badge nds-badge--subtle">Con valoración</span>
+          <span class="nds-badge nds-badge--solid-orange">Solo PRO</span>
+          <span class="nds-badge nds-badge--warning">Pendiente confirmar</span>
+        </div>
+      </div>
+
+      <div class="doc-toolbar" role="region" aria-label="Selector de vista de escenarios">
+        <div class="doc-toolbar__group">
+          <button type="button" class="doc-view-btn is-active" data-view="both" aria-pressed="true">Comparativa (PRE y PRO)</button>
+          <button type="button" class="doc-view-btn" data-view="pre" aria-pressed="false">Solo Escenario 1 (PRE)</button>
+          <button type="button" class="doc-view-btn" data-view="pro" aria-pressed="false">Solo Escenario 2 (PRO)</button>
+        </div>
+      </div>
+
+      <div class="scenarios-grid" id="scenarios-grid"></div>
+    </section>
+
+    <section class="doc-section" id="contexto">
+      <div class="doc-section__header">
+        <div>
+          <span class="nds-eyebrow">Contexto de la valoración</span>
+          <h2 class="nds-heading__title">Avances previos y decisiones transversales</h2>
+        </div>
+      </div>
+
+      <div class="context-grid">
+        <article class="nds-list-card nds-list-card--header-block">
+          <header class="nds-list-card__header">
+            <svg class="nds-icon nds-list-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+            <h3>Avances clave ya logrados</h3>
+          </header>
+          <p class="nds-list-card__intro">Hitos que ya permiten plantear la salida a producción de DaTRix:</p>
+          <ul class="nds-bullets">
+            <li>Adopción del entorno <strong>Caikem</strong> para desplegar los agentes y el MCP de Databricks.</li>
+            <li>Implementación de <strong>Fallbacks</strong> en DaTRix para deshacer pasos y cumplir objetivos de usabilidad.</li>
+            <li><strong>Retroalimentación de SharePoint</strong>: DaTRix genera ficheros con las evoluciones realizadas para mantener constancia en el contexto.</li>
+          </ul>
+        </article>
+
+        <article class="nds-list-card nds-list-card--header-block">
+          <header class="nds-list-card__header">
+            <svg class="nds-icon nds-list-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+            <h3>Aspectos transversales a cerrar</h3>
+          </header>
+          <p class="nds-list-card__intro">Puntos recogidos en la valoración fuera de un único bloque técnico:</p>
+          <ul class="nds-bullets">
+            <li><strong>Segmentación de usuarios:</strong> definir si todos los usuarios podrán ver todos los casos de uso o si habrá permisos por ámbito.</li>
+            <li><strong>Limpieza de repositorios:</strong> depurar los múltiples repositorios de prueba existentes antes de la subida productiva.</li>
+            <li><strong>Auditoría de permisos:</strong> revisar el alcance de acciones de los agentes para prevenir accesos a datos sensibles o modificaciones indebidas.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nds-footer">
+    <div class="nds-container">
+      <div class="nds-footer__grid">
+        <div>
+          <a class="nds-logo nds-logo--large" href="../../index.html">
+            <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
+          </a>
+          <p>Entregable interactivo de escenarios de subida a producción de DaTRix.</p>
+        </div>
+        <div>
+          <h4>Secciones</h4>
+          <ul class="nds-footer__list">
+            <li><a href="#escenarios">Comparativa de escenarios</a></li>
+            <li><a href="#contexto">Avances y transversales</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navegación</h4>
+          <ul class="nds-footer__list">
+            <li><a href="../../index.html">Hub de Entregables</a></li>
+            <li><a href="../../openspec/specs/escenarios-subida-produccion/spec.md" target="_blank" rel="noopener">Spec OpenSpec</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nds-footer__bottom nds-footer__bottom-row">
+        <span>DaTRix · Propuesta de subida a producción</span>
+        <span>Estilo aplicado: Nter Design System</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tarjeta flotante de detalle -->
+  <div class="detail-backdrop" id="detail-backdrop" hidden>
+    <article class="detail-card" id="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <header class="detail-card__header">
+        <div class="detail-card__head-info">
+          <div class="detail-card__badges" id="detail-badges"></div>
+          <h3 class="detail-card__title" id="detail-title"></h3>
+        </div>
+        <button type="button" class="detail-card__close" id="detail-close" aria-label="Cerrar detalle">
+          <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="detail-card__body" id="detail-body"></div>
+      <footer class="detail-card__footer">
+        <span class="detail-card__counter" id="detail-counter"></span>
+        <div class="detail-card__nav">
+          <button type="button" class="nds-btn nds-btn--outline nds-btn--sm" id="detail-prev">Anterior</button>
+          <button type="button" class="nds-btn nds-btn--primary nds-btn--sm" id="detail-next">Siguiente</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>

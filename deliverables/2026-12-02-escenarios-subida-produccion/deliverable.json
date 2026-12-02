@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-02-escenarios-subida-produccion",
+  "title": "DaTRix · Escenarios de Subida a Producción",
+  "summary": "Comparativa interactiva de los escenarios PRE y PRO para la subida a producción de DaTRix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto.",
+  "date": "2026-12-02",
+  "style": "nter",
+  "type": "informe",
+  "status": "final",
+  "tags": ["datrix", "produccion", "arquitectura", "pre-vs-pro"],
+  "entry": "index.html",
+  "spec": "openspec/specs/escenarios-subida-produccion/spec.md",
+  "author": "Pablo Valverde Nieto"
+}

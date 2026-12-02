@@ -52,7 +52,7 @@
     <section class="hub-section" aria-label="Resumen">
       <div class="nds-facts">
         <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">0</span>
+          <span class="nds-fact__number">1</span>
           <span class="nds-fact__label">Entregables publicados</span>
         </div>
         <div class="nds-fact nds-fact--metric">
@@ -60,7 +60,7 @@
           <span class="nds-fact__label">Estilos activos en catálogo</span>
         </div>
         <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">2</span>
+          <span class="nds-fact__number">3</span>
           <span class="nds-fact__label">Especificaciones en OpenSpec</span>
         </div>
       </div>
@@ -72,7 +72,7 @@
           <span class="nds-eyebrow">Catálogo</span>
           <h2 class="nds-heading__title">Entregables</h2>
         </div>
-        <p class="hub-count" id="hub-count">Mostrando 0 de 0 entregables</p>
+        <p class="hub-count" id="hub-count">Mostrando 1 de 1 entregables</p>
       </div>
 
       <div class="hub-controls" role="search" aria-label="Filtrar entregables">
@@ -97,7 +97,7 @@
             <label class="nds-field__label" for="filter-type">Tipo</label>
             <select class="nds-select" id="filter-type">
               <option value="">Todos los tipos</option>
-              
+              <option value="informe">informe</option>
             </select>
             <svg class="nds-icon nds-field__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
@@ -107,7 +107,7 @@
             <label class="nds-field__label" for="filter-status">Estado</label>
             <select class="nds-select" id="filter-status">
               <option value="">Todos los estados</option>
-              
+              <option value="final">Final</option>
             </select>
             <svg class="nds-icon nds-field__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
@@ -118,10 +118,32 @@
         <button type="button" class="nds-btn nds-btn--ghost nds-btn--sm" id="btn-clear-filters">Limpiar filtros</button>
       </div>
 
-      <div class="hub-empty" id="hub-empty-initial">
-          <p class="nds-eyebrow">Catálogo listo</p>
-          <h3 class="hub-empty__title">Todavía no hay entregables generados</h3>
-          <p class="hub-empty__text">Pide un entregable indicando el estilo que quieres aplicar (por ejemplo: «crea un informe HTML de métricas Q4 con estilo nter»). La skill <strong>generador-entregables</strong> creará la spec en OpenSpec, generará el entregable en <code>deliverables/</code> y actualizará este Hub automáticamente.</p>
+      <div class="nds-card-grid" id="deliverables-grid">
+          <article class="nds-card" data-card="true" data-style="nter" data-type="informe" data-status="final" data-search="datrix · escenarios de subida a producción comparativa interactiva de los escenarios pre y pro para la subida a producción de datrix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto. nter nter design system informe final datrix produccion arquitectura pre-vs-pro">
+                <div class="nds-card__body">
+                  <div class="hub-card__badges">
+                    <span class="nds-badge nds-badge--subtle">Nter Design System</span>
+                    <span class="nds-badge nds-badge--success">Final</span>
+                    <span class="nds-badge nds-badge--neutral">informe</span>
+                  </div>
+                  <p class="nds-card__meta">2026-12-02 · Pablo Valverde Nieto</p>
+                  <h3 class="nds-card__title">DaTRix · Escenarios de Subida a Producción</h3>
+                  <p class="nds-card__text">Comparativa interactiva de los escenarios PRE y PRO para la subida a producción de DaTRix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto.</p>
+                  <div class="hub-card__tags"><span class="nds-badge nds-badge--neutral">datrix</span><span class="nds-badge nds-badge--neutral">produccion</span><span class="nds-badge nds-badge--neutral">arquitectura</span><span class="nds-badge nds-badge--neutral">pre-vs-pro</span></div>
+                  <div class="nds-card__footer hub-card__actions">
+                    <a class="nds-btn nds-btn--ghost-blue" href="deliverables/2026-12-02-escenarios-subida-produccion/index.html">Abrir entregable
+                      <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a class="hub-spec-link" href="openspec/specs/escenarios-subida-produccion/spec.md" target="_blank" rel="noopener">Ver spec</a>
+                  </div>
+                </div>
+              </article>
+        </div>
+        <div class="hub-empty" id="hub-empty-filtered" hidden>
+          <p class="nds-eyebrow">Sin resultados</p>
+          <h3 class="hub-empty__title">Ningún entregable coincide con los filtros actuales</h3>
+          <p class="hub-empty__text">Prueba a limpiar la búsqueda o cambiar el estilo, tipo o estado seleccionados.</p>
+          <button type="button" class="nds-btn nds-btn--outline nds-btn--sm" id="btn-clear-empty">Limpiar filtros</button>
         </div>
     </section>
 
