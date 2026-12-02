@@ -442,8 +442,7 @@
 
   const POINT_ORDER = Object.keys(POINTS);
   const gridEl = document.getElementById("scenarios-grid");
-  const backdropEl = document.getElementById("detail-backdrop");
-  const cardEl = document.getElementById("detail-card");
+  const dialogEl = document.getElementById("detail-dialog");
   const closeBtn = document.getElementById("detail-close");
   const prevBtn = document.getElementById("detail-prev");
   const nextBtn = document.getElementById("detail-next");
@@ -578,18 +577,23 @@
     `;
 
     counterEl.textContent = `Punto ${idx + 1} de ${POINT_ORDER.length}`;
-    backdropEl.hidden = false;
+    if (!dialogEl.open) {
+      dialogEl.showModal();
+    }
     document.body.style.overflow = "hidden";
     closeBtn.focus();
   }
 
-  function closeDetail() {
-    if (backdropEl.hidden) return;
-    backdropEl.hidden = true;
+  function restoreAfterClose() {
     document.body.style.overflow = "";
     if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
       lastTriggerEl.focus();
     }
+  }
+
+  function closeDetail() {
+    if (!dialogEl.open) return;
+    dialogEl.close();
   }
 
   function stepDetail(delta) {
@@ -620,13 +624,30 @@
   prevBtn.addEventListener("click", () => stepDetail(-1));
   nextBtn.addEventListener("click", () => stepDetail(1));
 
-  backdropEl.addEventListener("click", (e) => {
-    if (e.target === backdropEl) closeDetail();
+  dialogEl.addEventListener("close", restoreAfterClose);
+
+  dialogEl.addEventListener("click", (e) => {
+    if (e.target === dialogEl) closeDetail();
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (backdropEl.hidden) return;
-    if (e.key === "Escape") closeDetail();
+  dialogEl.addEventListener("keydown", (e) => {
+    if (!dialogEl.open) return;
+    if (e.key === "Tab") {
+      const focusables = Array.from(
+        dialogEl.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (e.key === "ArrowLeft") stepDetail(-1);
     if (e.key === "ArrowRight") stepDetail(1);
   });
