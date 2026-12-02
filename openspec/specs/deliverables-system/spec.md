@@ -1,0 +1,36 @@
+# Deliverables System Specification
+
+## Purpose
+
+Definir la arquitectura multi-estilo y el ciclo de vida specs-driven para generar, organizar, validar y publicar entregables HTML en este repositorio.
+
+## Requirements
+
+### Requirement: Multi-style catalog and selection
+The system SHALL maintain a declarative style catalog in `styles/registry.json` where each style maps to a dedicated skill under `.agents/skills/<style-skill>/SKILL.md`.
+
+#### Scenario: User specifies a registered style
+- **WHEN** el usuario solicita generar un entregable indicando un `id` o nombre de estilo presente en `styles/registry.json`
+- **THEN** la skill `generador-entregables` carga la skill correspondiente a ese estilo y aplica exclusivamente sus tokens, componentes y validador.
+
+#### Scenario: User omits the style
+- **WHEN** el usuario solicita un entregable sin indicar estilo
+- **THEN** `generador-entregables` consulta `styles/registry.json` y solicita confirmación al usuario mostrando los estilos activos y el `defaultStyle`.
+
+#### Scenario: Adding a new reusable style
+- **WHEN** el usuario solicita añadir un nuevo design system
+- **THEN** se crea una nueva skill con `skill-creator`, se valida con `quick_validate.py`, se añade su entrada a `styles/registry.json` y se regenera el Hub.
+
+### Requirement: Structured deliverables storage
+The system MUST store every deliverable inside `deliverables/YYYY-MM-DD-<slug>/` with a `deliverable.json` manifest and an HTML entry point (`index.html`).
+
+#### Scenario: Deliverable manifest validation
+- **WHEN** se ejecuta `npm run validate:data`
+- **THEN** cada carpeta en `deliverables/` MUST contener `deliverable.json` con `id`, `title`, `summary`, `date`, `style`, `type`, `status` y `entry` apuntando a un archivo existente, y `style` MUST existir en `styles/registry.json`.
+
+### Requirement: Specs-driven memory with OpenSpec
+The system SHALL document every deliverable in `openspec/` before or alongside implementation so requirements, style choice, and verification criteria persist outside chat history.
+
+#### Scenario: New deliverable workflow
+- **WHEN** se crea un nuevo entregable
+- **THEN** se registra su propuesta y especificación en `openspec/changes/<slug>/` y al finalizar se sincroniza en `openspec/specs/<slug>/spec.md`.

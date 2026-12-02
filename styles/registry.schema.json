@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Style Registry",
+  "type": "object",
+  "required": ["defaultStyle", "styles"],
+  "properties": {
+    "defaultStyle": { "type": "string" },
+    "styles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "skill", "skillPath", "formats", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "skill": { "type": "string" },
+          "skillPath": { "type": "string" },
+          "assetsDir": { "type": "string" },
+          "validator": { "type": ["string", "null"] },
+          "tokens": { "type": ["string", "null"] },
+          "formats": { "type": "array", "items": { "type": "string" } },
+          "previewColors": { "type": "array", "items": { "type": "string" } },
+          "status": { "enum": ["active", "draft", "deprecated"] }
+        }
+      }
+    }
+  }
+}

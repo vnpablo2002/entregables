@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Nter Design System — Design Tokens
+   Generado desde assets/tokens.json (fuente: "Nter Design System: guía técnica").
+   Importar ANTES que cualquier otra hoja de estilos.
+   ========================================================================== */
+
+:root {
+  /* 1. COLORES EN JERARQUÍA DE ESTADOS (Light / Normal / Dark + :hover / :active) */
+
+  /* --- PRIMARIOS: BLUE --- */
+  --color-blue-light: #E9F2FF;
+  --color-blue-light-hover: #B7D7FF;
+  --color-blue-light-active: #559FFF;
+  --color-blue-normal: #217BEE;
+  --color-blue-normal-hover: #1063CC;
+  --color-blue-normal-active: #034DAA;
+  --color-blue-dark: #003C88;
+  --color-blue-dark-hover: #002D66;
+  --color-blue-dark-active: #001E44;
+
+  /* --- PRIMARIOS: ORANGE --- */
+  --color-orange-light: #FFF0EC;
+  --color-orange-light-hover: #FFD0C2;
+  --color-orange-light-active: #FC8F6C;
+  --color-orange-normal: #EC683E;
+  --color-orange-normal-hover: #CA512B;
+  --color-orange-normal-active: #A83D1B;
+  --color-orange-dark: #862B0F;
+  --color-orange-dark-hover: #641D06;
+  --color-orange-dark-active: #421000;
+
+  /* --- PRIMARIOS: RED --- */
+  --color-red-light: #FFEEF2;
+  --color-red-light-hover: #FFC8D5;
+  --color-red-light-active: #FF7B9B;
+  --color-red-normal: #D13B5F;
+  --color-red-normal-hover: #AF2849;
+  --color-red-normal-active: #8D1935;
+  --color-red-dark: #6B0D24;
+  --color-red-dark-hover: #490516;
+  --color-red-dark-active: #2F030E;
+
+  /* --- SECUNDARIOS: GREEN (éxito) --- */
+  --color-success-light: #E6F6F4;
+  --color-success-light-hover: #D9F2EF;
+  --color-success-light-active: #B0E4DD;
+  --color-success-normal: #00A991;
+  --color-success-normal-hover: #009883;
+  --color-success-normal-active: #008774;
+  --color-success-dark: #007F6D;
+  --color-success-dark-hover: #006557;
+  --color-success-dark-active: #004C41;
+
+  /* --- SECUNDARIOS: RED (error / destructivo) --- */
+  --color-error-light: #FFEEEE;
+  --color-error-light-hover: #FFC8C9;
+  --color-error-light-active: #FF7B7D;
+  --color-error-normal: #D13B3E;
+  --color-error-normal-hover: #AF282A;
+  --color-error-normal-active: #8D191B;
+  --color-error-dark: #6B0D0F;
+  --color-error-dark-hover: #490506;
+  --color-error-dark-active: #2F0304;
+
+  /* --- SECUNDARIOS: YELLOW (advertencia) --- */
+  --color-warning-light: #FFFBE9;
+  --color-warning-light-hover: #FFF1B7;
+  --color-warning-light-active: #FFE055;
+  --color-warning-normal: #EED321;
+  --color-warning-normal-hover: #CCA610;
+  --color-warning-normal-active: #AA8603;
+  --color-warning-dark: #886B00;
+  --color-warning-dark-hover: #664400;
+  --color-warning-dark-active: #443000;
+
+  /* --- NEUTROS (GREYSCALE) --- */
+  --color-gray-50: #F4F4F7;
+  --color-gray-100: #E5E5E9;
+  --color-gray-200: #C9C9C9;
+  --color-gray-300: #9B9B9B;
+  --color-gray-400: #676767;
+  --color-gray-450: #484848;
+  --color-gray-500: #22212C;
+  --color-gray-600: #191821;
+  --color-black: #100D25;
+  --color-white: #FFFFFF;
+
+  /* Alias de compatibilidad con los nombres cortos que usa la guía en sus ejemplos */
+  --color-blue: var(--color-blue-normal);
+  --color-gray: var(--color-gray-300);
+  --color-gray-light: var(--color-gray-50);
+  --color-dark-navy: var(--color-black);
+  --color-border-light: var(--color-gray-100);
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-gray-400);
+
+  /* Roles semánticos (usa estos en los componentes) */
+  --color-bg: var(--color-white);
+  --color-bg-subtle: var(--color-gray-50);
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-gray-100);
+  --color-border: var(--color-gray-200);
+  --color-border-subtle: var(--color-gray-100);
+  --color-border-strong: var(--color-black);
+  --color-text: var(--color-black);
+  --color-text-subtitle: var(--color-gray-600);
+  --color-text-helper: var(--color-gray-500);
+  --color-text-placeholder: var(--color-gray-400);
+  --color-accent: var(--color-blue-normal);
+  --color-accent-hover: var(--color-blue-normal-hover);
+  --color-accent-active: var(--color-blue-normal-active);
+  --color-accent-text: var(--color-blue-normal);        /* enlaces, migas, etiquetas de filtro */
+  --color-eyebrow: var(--color-red-normal);             /* antetítulos / kickers */
+  --color-bullet-accent: var(--color-orange-normal);    /* viñeta cuadrada activa, numeradores */
+  --color-focus: var(--color-blue-normal);
+
+  /* 2. ESCALA TIPOGRÁFICA */
+  --font-family-heading: "Sora", "Inter", system-ui, -apple-system, sans-serif;
+  --font-family-body: "Instrument Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-size-display: 4.5rem;
+  --font-size-h1: 2.75rem;
+  --font-size-h2: 2rem;
+  --font-size-h3: 1.5rem;
+  --font-size-h4: 1.25rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body: 1rem;
+  --font-size-ui: 0.875rem;
+  --font-size-micro: 0.75rem;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+  --letter-spacing-wide: 0.08em;
+
+  /* 3. GEOMETRÍA — LA REGLA DE ORO: ÁNGULO RECTO */
+  --radius-none: 0px;
+  --radius-circle: 50%;
+  --radius-pill: 99px;
+  /* --radius-circle: SOLO radio buttons y thumb del toggle. --radius-pill: SOLO track del toggle. */
+
+  /* ESPACIADO (padding / margin / gap) */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 24px;
+  --spacing-xxl: 32px;
+  --spacing-huge: 48px;
+
+  /* SOMBRAS CONTROLADAS (pilar 4) — siempre con Grey Black #100D25, nunca negro puro */
+  --shadow-sm: 0 1px 2px rgba(16, 13, 37, 0.06);
+  --shadow-md: 0 4px 12px rgba(16, 13, 37, 0.08);
+  --shadow-lg: 0 12px 32px rgba(16, 13, 37, 0.12);
+
+  /* GRADIENTE DE MARCA (barra de acento, banners, portadas) */
+  --gradient-brand: linear-gradient(to right, var(--color-blue-normal), var(--color-blue-light-hover));
+  --gradient-brand-fade: linear-gradient(to right, var(--color-blue-normal), var(--color-white));
+
+  /* ANIMACIONES Y TRANSICIONES */
+  --transition-smooth: all 0.2s ease-in-out;
+  --transition-panel: max-height 0.3s ease, opacity 0.3s ease;
+
+  /* LAYOUT */
+  --container-max: 1280px;
+  --breakpoint-mobile: 768px; /* referencia; las media queries no aceptan variables */
+}
+
+/* --------------------------------------------------------------------------
+   Modo AA estricto (opcional): <html data-a11y="aa">
+   La guía pide texto blanco sobre Blue Normal (#217BEE) y texto azul Normal
+   sobre fondos claros, pero el contraste real es 4,09:1 y 3,73:1, por debajo
+   del 4,5:1 que WCAG AA exige para texto normal. Este modo sustituye esos
+   usos por el estado :hover del mismo bloque (#1063CC, 5,71:1), sin salir
+   de la paleta.
+   -------------------------------------------------------------------------- */
+[data-a11y="aa"] {
+  --color-accent: var(--color-blue-normal-hover);
+  --color-accent-hover: var(--color-blue-normal-active);
+  --color-accent-active: var(--color-blue-dark);
+  --color-accent-text: var(--color-blue-normal-hover);
+  --color-eyebrow: var(--color-red-normal-hover);
+  --color-bullet-accent: var(--color-orange-normal-active); /* numeradores naranja como texto pequeño */
+}
