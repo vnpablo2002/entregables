@@ -49,6 +49,9 @@ if (!fs.existsSync(registryPath)) {
         if (!fs.existsSync(entryFile)) {
           errors.push(`No existe el entry '${d.entry}' en deliverables/${entry.name}`);
         }
+        if (d.spec && !fs.existsSync(path.join(ROOT, d.spec))) {
+          errors.push(`No existe la spec '${d.spec}' referenciada en deliverables/${entry.name}/deliverable.json`);
+        }
       }
     }
   }

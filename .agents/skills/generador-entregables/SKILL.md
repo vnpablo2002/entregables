@@ -75,21 +75,21 @@ Valores recomendados:
 
 > Cada entregable debe funcionar abriendo su `index.html` directamente (rutas relativas internas dentro de su carpeta o hacia `../../assets/styles/<style>/`).
 
-### 5. Validar el entregable
+### 5. Sincronizar OpenSpec, regenerar el Hub y validar
 1. Si el estilo seleccionado define `validator` en `styles/registry.json`, ejecútalo sobre la carpeta del entregable:
    ```bash
    node .agents/skills/nter-design-system/scripts/check_brand.js deliverables/YYYY-MM-DD-<slug>
    ```
    Corrige cualquier error hasta obtener `OK`.
-2. Regenera el Hub HTML:
+2. Sincroniza la spec en `openspec/specs/<slug>/spec.md` (o archiva el cambio de OpenSpec) **antes** de regenerar el Hub, para que el enlace `spec` de `deliverable.json` exista y el contador de specs del Hub quede sincronizado.
+3. Regenera el Hub HTML:
    ```bash
    npm run hub
    ```
-3. Ejecuta la validación del proyecto (metadatos + Hub):
+4. Ejecuta la validación completa del proyecto (manifiestos, rutas `spec`, skills y marca del Hub):
    ```bash
    npm run validate
    ```
-4. Archiva el cambio de OpenSpec (o sincroniza la spec en `openspec/specs/<slug>/spec.md`) cuando el entregable quede finalizado.
 
 ---
 
