@@ -169,7 +169,7 @@ function renderLoginHtml({ nextPath = "/", error = "", status = 401 }) {
     .auth-card {
       width: 100%;
       max-width: 440px;
-      background: var(--color-gray-white);
+      background: var(--color-white);
       border: 1px solid var(--color-gray-200);
       border-top: 4px solid var(--color-blue-normal);
       padding: var(--spacing-xxl);
@@ -184,11 +184,11 @@ function renderLoginHtml({ nextPath = "/", error = "", status = 401 }) {
       display: block;
     }
     .auth-card__title {
-      font-family: var(--font-heading);
+      font-family: var(--font-family-heading);
       font-size: var(--font-size-h2);
       font-weight: 300;
       line-height: 1.2;
-      color: var(--color-gray-black);
+      color: var(--color-black);
       margin: 0;
     }
     .auth-card__text {

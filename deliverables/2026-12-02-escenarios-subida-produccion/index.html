@@ -15,92 +15,153 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="nds-header">
-    <div class="nds-container nds-header__bar">
-      <a class="nds-logo" href="../../index.html">
-        <img src="../../assets/styles/nter/logos/nter-color-on-light.svg" alt="Nter">
-      </a>
-      <nav aria-label="Principal">
-        <ul class="nds-header__nav">
-          <li><a class="nds-header__link" href="#escenarios">Escenarios</a></li>
-          <li><a class="nds-header__link" href="#contexto">Avances y transversales</a></li>
-        </ul>
-      </nav>
-      <div class="nds-header__tools">
-        <a class="nds-btn nds-btn--outline nds-btn--sm" href="../../index.html">Volver al Hub</a>
+  <header class="exec-hero">
+    <div class="nds-container">
+      <div class="exec-topbar">
+        <div class="exec-topbar__left">
+          <a class="exec-topbar__logo" href="../../index.html">
+            <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
+          </a>
+          <nav aria-label="Principal">
+            <ul class="exec-topbar__nav">
+              <li><a href="#resumen">Decisión PRE vs PRO</a></li>
+              <li><a href="#matriz">Matriz de alcance</a></li>
+              <li><a href="#contexto">Avances y transversales</a></li>
+            </ul>
+          </nav>
+        </div>
+        <a class="nds-btn nds-btn--inverse nds-btn--sm" href="../../index.html">Volver al Hub</a>
+      </div>
+
+      <div class="exec-hero__body">
+        <div>
+          <span class="exec-hero__eyebrow">Propuesta ejecutiva de despliegue · DaTRix</span>
+          <h1 class="exec-hero__title">Escenarios de Subida a Producción</h1>
+          <p class="exec-hero__lead">Comparativa estructurada entre desplegar DaTRix productivo en <strong>PRE</strong> o con segregación completa <strong>DEV / PRE / PRO</strong>. Pulsa cualquier fila de la matriz para abrir su ficha técnica flotante con la valoración, riesgos y preguntas abiertas.</p>
+        </div>
+        <div class="exec-hero__meta" aria-label="Resumen de alcance">
+          <div class="exec-meta-cell">
+            <span class="exec-meta-cell__label">Escenarios</span>
+            <span class="exec-meta-cell__value">PRE vs PRO</span>
+          </div>
+          <div class="exec-meta-cell">
+            <span class="exec-meta-cell__label">Puntos evaluados</span>
+            <span class="exec-meta-cell__value">17 fichas</span>
+          </div>
+          <div class="exec-meta-cell">
+            <span class="exec-meta-cell__label">Bloques</span>
+            <span class="exec-meta-cell__value">A – E</span>
+          </div>
+          <div class="exec-meta-cell">
+            <span class="exec-meta-cell__label">Diferencial PRO</span>
+            <span class="exec-meta-cell__value">+4 ítems clave</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="nds-container doc-main">
-    <nav class="nds-breadcrumbs" aria-label="breadcrumb">
-      <ol>
-        <li><a href="../../index.html">Hub de Entregables</a></li>
-        <li><span aria-current="page">DaTRix · Escenarios de Subida a Producción</span></li>
-      </ol>
-    </nav>
-
-    <section class="nds-heading nds-heading--split">
-      <div class="nds-heading__group">
-        <span class="nds-eyebrow">Propuesta de despliegue · DaTRix</span>
-        <h1 class="nds-heading__title">Escenarios de Subida a Producción</h1>
-      </div>
-      <div class="nds-heading__group">
-        <p class="nds-heading__text">Comparativa interactiva entre lanzar DaTRix productivo en <strong>PRE</strong> o con separación completa <strong>DEV / PRE / PRO</strong>. Haz clic en cualquier punto para abrir su tarjeta flotante con la valoración técnica, diferencias entre escenarios y preguntas pendientes.</p>
-        <div class="nds-heading__actions">
-          <a class="nds-btn nds-btn--primary" href="#escenarios">Explorar escenarios
-            <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="doc-section" aria-label="Métricas de la propuesta">
-      <div class="nds-facts">
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">2</span>
-          <span class="nds-fact__label">Escenarios planteados (PRE vs PRO)</span>
-        </div>
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">17</span>
-          <span class="nds-fact__label">Puntos con ficha flotante interactiva</span>
-        </div>
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">5</span>
-          <span class="nds-fact__label">Bloques de trabajo (A – E)</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="doc-section" id="escenarios">
+    <section class="doc-section" id="resumen">
       <div class="doc-section__header">
         <div>
-          <span class="nds-eyebrow">Haz clic en cada punto para ver el detalle</span>
-          <h2 class="nds-heading__title">Comparativa de escenarios</h2>
-        </div>
-        <div class="doc-legend" aria-label="Leyenda de etiquetas">
-          <span class="nds-badge nds-badge--subtle">Con valoración</span>
-          <span class="nds-badge nds-badge--solid-orange">Solo PRO</span>
-          <span class="nds-badge nds-badge--warning">Pendiente confirmar</span>
+          <span class="nds-eyebrow">Resumen de decisión</span>
+          <h2 class="doc-section__title">Dos caminos hacia DaTRix productivo</h2>
         </div>
       </div>
 
-      <div class="doc-toolbar" role="region" aria-label="Selector de vista de escenarios">
-        <div class="doc-toolbar__group">
-          <button type="button" class="doc-view-btn is-active" data-view="both" aria-pressed="true">Comparativa (PRE y PRO)</button>
-          <button type="button" class="doc-view-btn" data-view="pre" aria-pressed="false">Solo Escenario 1 (PRE)</button>
-          <button type="button" class="doc-view-btn" data-view="pro" aria-pressed="false">Solo Escenario 2 (PRO)</button>
+      <div class="decision-grid">
+        <article class="decision-card decision-card--pre">
+          <div class="decision-card__head">
+            <div class="decision-card__top">
+              <span class="nds-eyebrow">Escenario 1</span>
+              <span class="nds-badge nds-badge--subtle">Menor tiempo y coste</span>
+            </div>
+            <h3 class="decision-card__title">DaTRix productivo en PRE</h3>
+            <p class="decision-card__desc">Reduce tiempo y coste para tener la versión subida cuanto antes, prescindiendo de entorno PRO. Cubre funcionalidades solicitadas, seguridad mínima con identidades dedicadas, secciones críticas y evaluación de agentes.</p>
+          </div>
+          <div class="decision-card__specs">
+            <div class="decision-spec">
+              <span class="decision-spec__k">Entornos</span>
+              <span class="decision-spec__v">DEV + PRE</span>
+            </div>
+            <div class="decision-spec">
+              <span class="decision-spec__k">Identidades</span>
+              <span class="decision-spec__v">SPN DevOps + PRE</span>
+            </div>
+            <div class="decision-spec">
+              <span class="decision-spec__k">Foco</span>
+              <span class="decision-spec__v">Time-to-market</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="decision-card decision-card--pro">
+          <div class="decision-card__head">
+            <div class="decision-card__top">
+              <span class="nds-eyebrow">Escenario 2</span>
+              <span class="nds-badge nds-badge--solid-blue">Alta madurez</span>
+            </div>
+            <h3 class="decision-card__title">DaTRix productivo en PRO</h3>
+            <p class="decision-card__desc">Alcanza un alto grado de madurez asumiendo más tiempo y coste. Logra división completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase y App DaTRix en Corp-PRO.</p>
+          </div>
+          <div class="decision-card__specs">
+            <div class="decision-spec">
+              <span class="decision-spec__k">Entornos</span>
+              <span class="decision-spec__v">DEV + PRE + PRO</span>
+            </div>
+            <div class="decision-spec">
+              <span class="decision-spec__k">Identidades</span>
+              <span class="decision-spec__v">SPN PRE + PRO + Corp</span>
+            </div>
+            <div class="decision-spec">
+              <span class="decision-spec__k">Foco</span>
+              <span class="decision-spec__v">Gobierno y aislamiento</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="doc-section" id="matriz">
+      <div class="doc-section__header">
+        <div>
+          <span class="nds-eyebrow">Pulsa cualquier fila para abrir el detalle</span>
+          <h2 class="doc-section__title">Matriz comparativa por bloques</h2>
         </div>
       </div>
 
-      <div class="scenarios-grid" id="scenarios-grid"></div>
+      <div class="explorer-bar" role="region" aria-label="Filtros de la matriz">
+        <div class="explorer-tabs" role="group" aria-label="Filtrar por bloque">
+          <button type="button" class="explorer-tab is-active" data-block="all" aria-pressed="true">Todos (A–E)</button>
+          <button type="button" class="explorer-tab" data-block="A" aria-pressed="false">A. Infraestructura</button>
+          <button type="button" class="explorer-tab" data-block="B" aria-pressed="false">B. Caso de Uso</button>
+          <button type="button" class="explorer-tab" data-block="C" aria-pressed="false">C. BI</button>
+          <button type="button" class="explorer-tab" data-block="D" aria-pressed="false">D. Comunes</button>
+          <button type="button" class="explorer-tab" data-block="E" aria-pressed="false">E. Nice-to-have</button>
+        </div>
+        <div class="explorer-filters">
+          <label class="nds-checkbox">
+            <input type="checkbox" id="filter-pro-diff">
+            <span class="nds-checkbox__box"></span>
+            Solo diferencias PRO
+          </label>
+          <label class="nds-checkbox">
+            <input type="checkbox" id="filter-questions">
+            <span class="nds-checkbox__box"></span>
+            Con preguntas abiertas
+          </label>
+        </div>
+      </div>
+
+      <div id="matrix-container"></div>
     </section>
 
     <section class="doc-section" id="contexto">
       <div class="doc-section__header">
         <div>
           <span class="nds-eyebrow">Contexto de la valoración</span>
-          <h2 class="nds-heading__title">Avances previos y decisiones transversales</h2>
+          <h2 class="doc-section__title">Avances previos y decisiones transversales</h2>
         </div>
       </div>
 
@@ -146,7 +207,8 @@
         <div>
           <h4>Secciones</h4>
           <ul class="nds-footer__list">
-            <li><a href="#escenarios">Comparativa de escenarios</a></li>
+            <li><a href="#resumen">Decisión PRE vs PRO</a></li>
+            <li><a href="#matriz">Matriz de alcance</a></li>
             <li><a href="#contexto">Avances y transversales</a></li>
           </ul>
         </div>

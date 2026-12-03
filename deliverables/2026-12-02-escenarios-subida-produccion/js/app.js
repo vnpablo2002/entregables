@@ -327,121 +327,36 @@
     }
   };
 
-  const SCENARIOS = [
+  const BLOCKS = [
     {
-      id: "pre",
-      eyebrow: "Escenario 1",
-      badge: "Menor tiempo y coste",
-      badgeClass: "nds-badge--subtle",
-      title: "DaTRix productivo en PRE",
-      description:
-        "Busca reducir tiempo y coste para disponer de la versión subida, prescindiendo de lanzar en entorno PRO. Cubre las funcionalidades solicitadas, seguridad mínima con identidades dedicadas, protección de secciones críticas y evaluación de agentes.",
-      blocks: [
-        {
-          letter: "A",
-          title: "Infraestructura",
-          items: [
-            { id: "mcp-databricks", label: "MCP Databricks de PRE" },
-            { id: "lakebase", label: "Generar Lakebase de PRE" },
-            { id: "key-vault", label: "Key Vault a PRE" },
-            { id: "spn-devops", label: "Identidades de DevOps con SPN (sustituir PAT de Javier)" },
-            { id: "spn-agentes", label: "Identidades de Agentes con SPN → Añadir SPN PRE", question: true }
-          ]
-        },
-        {
-          letter: "B",
-          title: "Funcionalidades Caso de Uso",
-          items: [
-            { id: "gen-specs", label: "Proceso de Generación de Especificaciones" },
-            { id: "calidad-pendientes", label: "Calidad de Pendientes" },
-            { id: "fallo-creacion-cu", label: "Fallo en creaciones de Caso de Uso" },
-            { id: "fallbacks", label: "Fallbacks" },
-            { id: "evolucion-frontend-cu", label: "Evolución Front End para los cambios sufridos" }
-          ]
-        },
-        {
-          letter: "C",
-          title: "Funcionalidades BI",
-          items: [{ id: "frontend-bi", label: "Front End" }]
-        },
-        {
-          letter: "D",
-          title: "Funcionalidades Comunes",
-          items: [
-            { id: "persistencia-memoria", label: "Persistencia en Memoria: logs de acciones, historial de conversaciones" },
-            { id: "sharepoint-rw", label: "Escrituras y lecturas de SharePoint" }
-          ]
-        },
-        {
-          letter: "E",
-          title: "Nice-to-have",
-          items: [
-            { id: "concurrencias", label: "Concurrencias" },
-            { id: "guardarrailes-eval", label: "Guardarraíles / Evaluaciones en el CI de Agentes" }
-          ]
-        }
-      ]
+      letter: "A",
+      title: "Infraestructura",
+      ids: ["mcp-databricks", "lakebase", "key-vault", "spn-devops", "spn-agentes", "corp-pro-app", "foundry-pro"]
     },
     {
-      id: "pro",
-      eyebrow: "Escenario 2",
-      badge: "Alta madurez · DEV / PRE / PRO",
-      badgeClass: "nds-badge--solid-blue",
-      title: "DaTRix productivo en PRO",
-      description:
-        "Busca alcanzar un alto grado de madurez asumiendo más tiempo y coste. Logra división completa DEV, PRE y PRO en agentes, MCP de Databricks y App DaTRix, junto con funcionalidades, identidades dedicadas, secciones críticas y evaluación de agentes.",
-      blocks: [
-        {
-          letter: "A",
-          title: "Infraestructura",
-          items: [
-            { id: "mcp-databricks", label: "MCP Databricks de PRE y PRO (Caikem)", question: true },
-            { id: "lakebase", label: "Generar Lakebase de PRE y PRO" },
-            { id: "key-vault", label: "Key Vault a PRE" },
-            { id: "spn-devops", label: "Identidades de DevOps con SPN (sustituir PAT de Javier)" },
-            { id: "spn-agentes", label: "Identidades de Agentes con SPN → Añadir SPN PRE y SPN PRO", question: true },
-            { id: "corp-pro-app", label: "App en Corp-PRO (SPN owner), App Registry (Graph / Entra ID) y segregación", proOnly: true },
-            { id: "foundry-pro", label: "Agentes sobre Foundry en PRO (Caikem)", proOnly: true, question: true }
-          ]
-        },
-        {
-          letter: "B",
-          title: "Funcionalidades Caso de Uso",
-          items: [
-            { id: "gen-specs", label: "Proceso de Generación de Especificaciones" },
-            { id: "calidad-pendientes", label: "Calidad de Pendientes" },
-            { id: "fallo-creacion-cu", label: "Fallo en creaciones de Caso de Uso" },
-            { id: "fallbacks", label: "Fallbacks" },
-            { id: "evolucion-frontend-cu", label: "Evolución Front End para los cambios sufridos" }
-          ]
-        },
-        {
-          letter: "C",
-          title: "Funcionalidades BI",
-          items: [{ id: "frontend-bi", label: "Front End" }]
-        },
-        {
-          letter: "D",
-          title: "Funcionalidades Comunes",
-          items: [
-            { id: "persistencia-memoria", label: "Persistencia en Memoria: logs e historial (¿memoria de BI?)", question: true },
-            { id: "sharepoint-rw", label: "Escrituras y lecturas de SharePoint" }
-          ]
-        },
-        {
-          letter: "E",
-          title: "Nice-to-have",
-          items: [
-            { id: "concurrencias", label: "Concurrencias" },
-            { id: "guardarrailes-eval", label: "Guardarraíles / Evaluaciones en el CI de Agentes" }
-          ]
-        }
-      ]
+      letter: "B",
+      title: "Funcionalidades Caso de Uso",
+      ids: ["gen-specs", "calidad-pendientes", "fallo-creacion-cu", "fallbacks", "evolucion-frontend-cu"]
+    },
+    {
+      letter: "C",
+      title: "Funcionalidades BI",
+      ids: ["frontend-bi"]
+    },
+    {
+      letter: "D",
+      title: "Funcionalidades Comunes",
+      ids: ["persistencia-memoria", "sharepoint-rw"]
+    },
+    {
+      letter: "E",
+      title: "Nice-to-have",
+      ids: ["concurrencias", "guardarrailes-eval"]
     }
   ];
 
   const POINT_ORDER = Object.keys(POINTS);
-  const gridEl = document.getElementById("scenarios-grid");
+  const matrixEl = document.getElementById("matrix-container");
   const dialogEl = document.getElementById("detail-dialog");
   const closeBtn = document.getElementById("detail-close");
   const prevBtn = document.getElementById("detail-prev");
@@ -450,8 +365,11 @@
   const badgesEl = document.getElementById("detail-badges");
   const titleEl = document.getElementById("detail-title");
   const bodyEl = document.getElementById("detail-body");
-  const viewBtns = Array.from(document.querySelectorAll("[data-view]"));
+  const blockBtns = Array.from(document.querySelectorAll("[data-block]"));
+  const proDiffCheckbox = document.getElementById("filter-pro-diff");
+  const questionsCheckbox = document.getElementById("filter-questions");
 
+  let activeBlock = "all";
   let currentPointId = null;
   let lastTriggerEl = null;
 
@@ -463,63 +381,87 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderScenarios(view = "both") {
-    const visibleScenarios = view === "both" ? SCENARIOS : SCENARIOS.filter((s) => s.id === view);
-    gridEl.classList.toggle("is-single", visibleScenarios.length === 1);
+  function hasProDifference(p) {
+    return Boolean(p.proOnly || p.preScope !== p.proScope);
+  }
 
-    gridEl.innerHTML = visibleScenarios
-      .map((sc) => {
-        const blocksHtml = sc.blocks
-          .map((block) => {
-            const itemsHtml = block.items
-              .map((item) => {
-                const detail = POINTS[item.id];
-                const metaBadges = [];
-                if (item.proOnly) {
-                  metaBadges.push('<span class="nds-badge nds-badge--solid-orange">Solo PRO</span>');
-                }
-                if (item.question) {
-                  metaBadges.push('<span class="nds-badge nds-badge--warning">Pendiente confirmar</span>');
-                }
-                if (detail && detail.hasAssessment) {
-                  metaBadges.push('<span class="nds-badge nds-badge--subtle">Con valoración</span>');
-                }
+  function renderMatrix() {
+    const onlyProDiff = Boolean(proDiffCheckbox && proDiffCheckbox.checked);
+    const onlyQuestions = Boolean(questionsCheckbox && questionsCheckbox.checked);
 
-                return `<li>
-                  <button type="button" class="point-item ${item.proOnly ? "point-item--pro-only" : ""}" data-point-id="${escapeHtml(item.id)}" data-scenario="${escapeHtml(sc.id)}">
-                    <span class="point-item__main">
-                      <span class="point-item__title">${escapeHtml(item.label)}</span>
-                      ${metaBadges.length ? `<span class="point-item__meta">${metaBadges.join("")}</span>` : ""}
-                    </span>
-                    <svg class="nds-icon point-item__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-                  </button>
-                </li>`;
-              })
-              .join("");
+    const sectionsHtml = BLOCKS.filter((b) => activeBlock === "all" || b.letter === activeBlock)
+      .map((block) => {
+        const visibleIds = block.ids.filter((id) => {
+          const p = POINTS[id];
+          if (!p) return false;
+          if (onlyProDiff && !hasProDifference(p)) return false;
+          if (onlyQuestions && p.openQuestions.length === 0) return false;
+          return true;
+        });
+        if (visibleIds.length === 0) return "";
 
-            return `<div class="block-group">
-              <div class="block-group__head">
-                <span class="block-group__letter">${escapeHtml(block.letter)}</span>
-                <h3 class="block-group__title">${escapeHtml(block.title)}</h3>
-              </div>
-              <ul class="block-group__list">${itemsHtml}</ul>
-            </div>`;
+        const rowsHtml = visibleIds
+          .map((id) => {
+            const p = POINTS[id];
+            const isDiff = hasProDifference(p);
+            const badges = [];
+            if (p.proOnly) {
+              badges.push('<span class="nds-badge nds-badge--solid-orange">Solo PRO</span>');
+            } else if (isDiff) {
+              badges.push('<span class="nds-badge nds-badge--solid-blue">Amplía en PRO</span>');
+            }
+            if (p.openQuestions.length > 0) {
+              badges.push('<span class="nds-badge nds-badge--warning">Pregunta abierta</span>');
+            }
+            if (p.hasAssessment) {
+              badges.push('<span class="nds-badge nds-badge--subtle">Con valoración</span>');
+            }
+
+            return `<li class="matrix-row-item">
+              <button type="button" class="matrix-row-btn ${p.proOnly ? "matrix-row-btn--pro" : ""}" data-point-id="${escapeHtml(id)}">
+                <span class="matrix-cell-point">
+                  <span class="matrix-cell-point__title">${escapeHtml(p.title)}</span>
+                  <span class="matrix-cell-point__badges">${badges.join("")}</span>
+                </span>
+                <span class="matrix-cell-scope ${p.proOnly ? "matrix-cell-scope--na" : ""}">
+                  <span class="matrix-cell-scope__mobile-label">Escenario 1 · PRE</span>
+                  ${escapeHtml(p.preScope)}
+                </span>
+                <span class="matrix-cell-scope">
+                  <span class="matrix-cell-scope__mobile-label">Escenario 2 · PRO</span>
+                  ${escapeHtml(p.proScope)}
+                </span>
+                <span class="matrix-cell-cta" aria-hidden="true">
+                  <svg class="nds-icon" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </span>
+              </button>
+            </li>`;
           })
           .join("");
 
-        return `<section class="scenario-col scenario-col--${escapeHtml(sc.id)}" aria-labelledby="sc-title-${escapeHtml(sc.id)}">
-          <header class="scenario-col__header">
-            <div class="scenario-col__top">
-              <span class="nds-eyebrow">${escapeHtml(sc.eyebrow)}</span>
-              <span class="nds-badge ${escapeHtml(sc.badgeClass)}">${escapeHtml(sc.badge)}</span>
+        return `<section class="matrix-block" aria-labelledby="blk-${escapeHtml(block.letter)}">
+          <header class="matrix-block__head">
+            <div class="matrix-block__head-left">
+              <span class="matrix-block__letter">${escapeHtml(block.letter)}</span>
+              <h3 class="matrix-block__title" id="blk-${escapeHtml(block.letter)}">${escapeHtml(block.title)}</h3>
             </div>
-            <h2 class="scenario-col__title" id="sc-title-${escapeHtml(sc.id)}">${escapeHtml(sc.title)}</h2>
-            <p class="scenario-col__desc">${escapeHtml(sc.description)}</p>
+            <span class="matrix-block__count">${visibleIds.length} punto${visibleIds.length === 1 ? "" : "s"}</span>
           </header>
-          <div class="scenario-col__body">${blocksHtml}</div>
+          <div class="matrix-colhead" aria-hidden="true">
+            <span>Punto / Alcance</span>
+            <span>Escenario 1 · PRE</span>
+            <span>Escenario 2 · PRO</span>
+            <span></span>
+          </div>
+          <ul class="matrix-rows">${rowsHtml}</ul>
         </section>`;
       })
+      .filter(Boolean)
       .join("");
+
+    matrixEl.innerHTML =
+      sectionsHtml ||
+      '<div class="matrix-empty">Ningún punto coincide con los filtros activos. Desmarca alguno de los filtros para ver toda la matriz.</div>';
   }
 
   function openDetail(pointId, triggerEl) {
@@ -560,7 +502,7 @@
           <span class="detail-card__compare-label">Escenario 1 · PRE</span>
           <p class="detail-card__compare-text">${escapeHtml(data.preScope)}</p>
         </div>
-        <div class="detail-card__compare-box">
+        <div class="detail-card__compare-box detail-card__compare-box--pro">
           <span class="detail-card__compare-label">Escenario 2 · PRO</span>
           <p class="detail-card__compare-text">${escapeHtml(data.proScope)}</p>
         </div>
@@ -603,23 +545,26 @@
     openDetail(POINT_ORDER[nextIdx]);
   }
 
-  gridEl.addEventListener("click", (e) => {
+  matrixEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-point-id]");
     if (!btn) return;
     openDetail(btn.dataset.pointId, btn);
   });
 
-  viewBtns.forEach((btn) => {
+  blockBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      viewBtns.forEach((b) => {
+      activeBlock = btn.dataset.block;
+      blockBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle("is-active", active);
         b.setAttribute("aria-pressed", String(active));
       });
-      renderScenarios(btn.dataset.view);
+      renderMatrix();
     });
   });
 
+  if (proDiffCheckbox) proDiffCheckbox.addEventListener("change", renderMatrix);
+  if (questionsCheckbox) questionsCheckbox.addEventListener("change", renderMatrix);
   closeBtn.addEventListener("click", closeDetail);
   prevBtn.addEventListener("click", () => stepDetail(-1));
   nextBtn.addEventListener("click", () => stepDetail(1));
@@ -652,5 +597,5 @@
     if (e.key === "ArrowRight") stepDetail(1);
   });
 
-  renderScenarios("both");
+  renderMatrix();
 })();
