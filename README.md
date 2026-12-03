@@ -39,4 +39,5 @@ El archivo `functions/_middleware.js` protege **todas las rutas** (Hub, entregab
 3. En **Settings → Environment variables** (Production y Preview), añadir como **Secret**:
    - `HUB_PASSWORD` = tu contraseña secreta elegida *(recomendable una clave larga)*
    - `HUB_SESSION_SECRET` = cadena aleatoria larga (ej. 32+ caracteres)
-4. Guardar y redesplegar. La URL `https://<tu-proyecto>.pages.dev` pedirá contraseña antes de servir cualquier archivo.
+4. En **Settings → Functions → Fail open / closed**, seleccionar **Fail closed** tanto en **Production** como en **Preview** (evita que Cloudflare sirva estáticos sin ejecutar `_middleware.js` si se agota la cuota o hay un fallo de ejecución).
+5. Guardar y redesplegar. La URL `https://<tu-proyecto>.pages.dev` pedirá contraseña antes de servir cualquier archivo.
