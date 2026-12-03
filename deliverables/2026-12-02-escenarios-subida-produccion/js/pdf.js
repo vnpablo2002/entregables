@@ -93,7 +93,7 @@
     ]);
     ensureSpace(40);
     table('ESCENARIO 2  |  DaTRix productivo en PRO', [
-      ['Enfoque', 'Más tiempo y coste para lograr segregación completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase, App Registry y aplicación en Corp-PRO.'],
+      ['Enfoque', 'Más tiempo y coste para lograr segregación completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase, App Registry y aplicación en Corp-PRO. Incluye Key Vault en PRE y PRO.'],
       ['Entornos', 'DEV + PRE + PRO'],
       ['Identidades', 'SPN PRE + PRO + Corp'],
       ['Prioridad', 'Gobierno y aislamiento']
@@ -111,7 +111,7 @@
       ['Repositorios', 'Depurar repos de prueba antes de producción.'],
       ['Visibilidad', 'Acordar si todos los usuarios ven todos los casos de uso o se segmentan.'],
       ['Validación', 'Probar la calidad de especificaciones y pendientes con usuarios funcionales.'],
-      ['Key Vault', 'Confirmar si Escenario 2 incluye Key Vault dedicado en PRO además de PRE.']
+      ['Key Vault', 'El Escenario 2 requiere Key Vault en PRE y PRO.']
     ], { headColor: ORANGE_DARK });
 
     const scopeStatus = {

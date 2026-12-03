@@ -42,20 +42,18 @@
       block: "A. Infraestructura",
       title: "Key Vault",
       hasAssessment: true,
-      proScopeType: "pending",
+      proScopeType: "expanded",
       preScope: "Key Vault a PRE.",
-      proScope: "Key Vault a PRE (en la valoración técnica se indica llevar Key Vault a PRE y PRO).",
+      proScope: "Key Vault en PRE y PRO.",
       summary: "Gestión centralizada y segregada de secretos, credenciales y certificados de la plataforma.",
       details: [
         "Dentro de la revisión de estructura de DaTRix se identifica como requisito llevar Key Vault a PRE y PRO para asegurar secretos de conexión, SPNs y configuraciones sin exposición en código ni reutilización entre entornos."
       ],
       highlights: [
         "Almacena las credenciales de los Service Principals que sustituyen al PAT personal.",
-        "Verificar si en Escenario 2 se despliega también Key Vault dedicado en PRO (en el guion de escenarios figura 'Key Vault a PRE', mientras que en la valoración aparece 'Key Vault a PRE y PRO')."
+        "Escenario 2: se necesita Key Vault en PRO además de PRE."
       ],
-      openQuestions: [
-        "Confirmar si Escenario 2 incluye Key Vault dedicado en PRO además de PRE."
-      ]
+      openQuestions: []
     },
     "spn-devops": {
       block: "A. Infraestructura",
