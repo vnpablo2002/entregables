@@ -512,11 +512,15 @@
     });
   }
 
-  /* ---- 5. CORREO -> HTML sin pie/firma + borrador .eml (X-Unsent: 1) ---- */
-  function buildCleanEmailHtml(bodyEl) {
+  /* ---- 5. CORREO -> HTML sin pie/firma + apertura de borrador preservando firma ---- */
+  function buildEmailFragment(bodyEl) {
     const clone = bodyEl.cloneNode(true);
     clone.querySelectorAll("footer, [data-email-signature], [data-no-email]").forEach((n) => n.remove());
-    return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;font-family:'Instrument Sans',Arial,Helvetica,sans-serif;color:#100D25;">${clone.innerHTML}</body></html>`;
+    return `<div style="margin:0;padding:0;font-family:'Instrument Sans',Arial,Helvetica,sans-serif;color:#100D25;">${clone.innerHTML}</div>`;
+  }
+
+  function buildCleanEmailHtml(bodyEl) {
+    return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;">${buildEmailFragment(bodyEl)}</body></html>`;
   }
 
   function encodeMimeWord(str) {
@@ -528,11 +532,12 @@
     return `=?UTF-8?B?${btoa(binary)}?=`;
   }
 
-  function buildEmlContent({ to, subject, html }) {
+  function buildEmlContent({ to, cc, subject, html }) {
     const headers = [
       "X-Unsent: 1",
       "MIME-Version: 1.0",
       to ? `To: ${to}` : null,
+      cc ? `Cc: ${cc}` : null,
       `Subject: ${encodeMimeWord(subject || document.title)}`,
       'Content-Type: text/html; charset="UTF-8"',
       "Content-Transfer-Encoding: 8bit"
@@ -540,38 +545,117 @@
     return `${headers.join("\r\n")}\r\n\r\n${html}`;
   }
 
-  async function copyEmailHtml(bodyEl) {
-    const html = buildCleanEmailHtml(bodyEl);
+  function buildComposeUrl({ provider = "mailto", to = "", cc = "", subject = "" }) {
+    const q = new URLSearchParams();
+    if (provider === "outlook-web") {
+      if (to) q.set("to", to);
+      if (cc) q.set("cc", cc);
+      if (subject) q.set("subject", subject);
+      return `https://outlook.office.com/mail/deeplink/compose?${q.toString()}`;
+    }
+    if (provider === "gmail") {
+      q.set("view", "cm");
+      q.set("fs", "1");
+      if (to) q.set("to", to);
+      if (cc) q.set("cc", cc);
+      if (subject) q.set("su", subject);
+      return `https://mail.google.com/mail/?${q.toString()}`;
+    }
+    if (cc) q.set("cc", cc);
+    if (subject) q.set("subject", subject);
+    const qs = q.toString();
+    return `mailto:${encodeURIComponent(to)}${qs ? `?${qs}` : ""}`;
+  }
+
+  async function copyEmailHtml(bodyEl, silent = false) {
+    const fragment = buildEmailFragment(bodyEl);
     const plain = bodyEl.innerText.trim();
     try {
       if (navigator.clipboard && window.ClipboardItem) {
         await navigator.clipboard.write([
           new ClipboardItem({
-            "text/html": new Blob([html], { type: "text/html" }),
+            "text/html": new Blob([fragment], { type: "text/html" }),
             "text/plain": new Blob([plain], { type: "text/plain" })
           })
         ]);
-        showToast("HTML del correo copiado (sin pie ni firma). Pégalo encima de tu firma.");
-        return;
+        if (!silent) showToast("HTML del correo copiado (sin pie ni firma). Pégalo encima de tu firma.");
+        return "rich";
       }
     } catch (_) {}
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(html);
-      showToast("Código HTML copiado al portapapeles.");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(fragment);
+        if (!silent) showToast("Código HTML copiado al portapapeles.");
+        return "text";
+      }
+    } catch (_) {}
+    return "none";
+  }
+
+  async function tryLocalOutlookBridge({ to, cc, subject, html, bridgeUrl }) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+    try {
+      const res = await fetch(bridgeUrl || "http://127.0.0.1:3847/draft", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ to, cc, subject, html }),
+        signal: controller.signal
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return data && data.ok ? data : null;
+    } catch (_) {
+      return null;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
-  function openEmailDraft(shell) {
+  async function openEmailDraft(shell) {
+    const bodyEl = shell.querySelector("[data-dk-email-body]");
+    if (!bodyEl) return { mode: "none" };
+    const to = shell.dataset.emailTo || "";
+    const cc = shell.dataset.emailCc || "";
+    const subject = shell.dataset.emailSubject || document.title;
+    const provider = shell.dataset.emailProvider || "outlook-web";
+    const bridgeUrl = shell.dataset.emailBridge || "http://127.0.0.1:3847/draft";
+    const fragment = buildEmailFragment(bodyEl);
+
+    // 1. Intento directo en 1 clic: puente local Outlook COM (abre borrador e inserta HTML encima de la firma real)
+    const bridgeResult = await tryLocalOutlookBridge({ to, cc, subject, html: fragment, bridgeUrl });
+    if (bridgeResult) {
+      showToast("Borrador abierto en Outlook con el HTML insertado encima de tu firma.");
+      return { mode: "outlook-bridge", preservedSignature: Boolean(bridgeResult.preservedSignature) };
+    }
+
+    // 2. Sin puente local: copia HTML enriquecido al portapapeles y abre el redactor (Outlook Web / Gmail / mailto)
+    const copied = await copyEmailHtml(bodyEl, true);
+    const composeUrl = buildComposeUrl({ provider, to, cc, subject });
+    if (provider === "mailto") {
+      window.location.href = composeUrl;
+    } else {
+      window.open(composeUrl, "_blank", "noopener");
+    }
+    showToast(
+      copied === "rich"
+        ? "Redactor abierto y HTML copiado (sin pie ni firma). Pulsa Ctrl+V encima de tu firma."
+        : "Redactor abierto. Usa 'Copiar HTML' o 'Descargar .eml' como respaldo manual."
+    );
+    return { mode: "composer-clipboard", provider, composeUrl, copied };
+  }
+
+  function downloadEmlFallback(shell) {
     const bodyEl = shell.querySelector("[data-dk-email-body]");
     if (!bodyEl) return;
     const to = shell.dataset.emailTo || "";
+    const cc = shell.dataset.emailCc || "";
     const subject = shell.dataset.emailSubject || document.title;
     const html = buildCleanEmailHtml(bodyEl);
-    const eml = buildEmlContent({ to, subject, html });
+    const eml = buildEmlContent({ to, cc, subject, html });
     downloadBlob(new Blob([eml], { type: "message/rfc822;charset=utf-8" }), `${slugify(subject)}.eml`);
-    showToast("Borrador .eml generado (sin pie ni firma). Ábrelo para enviarlo desde tu cliente de correo.");
+    showToast("Respaldo manual .eml descargado (sin pie ni firma).");
   }
-
   /* ---- Binding global de botones de exportación ---- */
   function initExports() {
     document.querySelectorAll("[data-dk-export-pdf]").forEach((btn) => {
@@ -596,10 +680,17 @@
       });
     });
 
-    document.querySelectorAll("[data-dk-export-eml]").forEach((btn) => {
+    document.querySelectorAll("[data-dk-open-draft]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const shell = btn.closest("[data-dk-email]") || document.querySelector("[data-dk-email]");
         if (shell) openEmailDraft(shell);
+      });
+    });
+
+    document.querySelectorAll("[data-dk-export-eml]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const shell = btn.closest("[data-dk-email]") || document.querySelector("[data-dk-email]");
+        if (shell) downloadEmlFallback(shell);
       });
     });
 
@@ -623,7 +714,6 @@
   } else {
     boot();
   }
-
   window.DeliverableKit = {
     exportPdf,
     exportPptx,
@@ -631,7 +721,11 @@
     exportGoogleSheets,
     toCsv,
     toTsv,
+    buildEmailFragment,
     buildCleanEmailHtml,
-    buildEmlContent
+    buildEmlContent,
+    buildComposeUrl,
+    openEmailDraft,
+    downloadEmlFallback
   };
 })();

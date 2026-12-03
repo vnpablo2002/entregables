@@ -41,7 +41,7 @@ Antes de escribir el HTML del entregable:
    - `video`: formato horizontal 16:9 con reproducción en 1 clic, controles tipo editor (volumen, paso atrás/adelante, timeline, velocidad) + botón `data-dk-export-mp4` (`.mp4`).
    - `presentacion`: formato vertical a modo de slides (`.dk-slide`) + botón `data-dk-export-pptx` (`.pptx`).
    - `tabla`: formato tabular interactivo + botones `data-dk-export-sheets` / `data-dk-export-csv` (Google Sheets).
-   - `correo`: formato vertical HTML para cliente de correo **sin pie ni firma** dentro de `[data-dk-email-body]` + botones `data-dk-export-eml` (borrador `.eml` con `X-Unsent: 1`) y `data-dk-copy-email` (HTML enriquecido).
+   - `correo`: formato vertical HTML para cliente de correo **sin pie ni firma** dentro de `[data-dk-email-body]` + botón principal `data-dk-open-draft` (abre borrador en Outlook encima de la firma vía `npm run mail:bridge`, o copia HTML enriquecido y abre el redactor web) y respaldo manual `data-dk-export-eml` / `data-dk-copy-email`.
 3. **Simplicidad y foco visual**:
    - NO recicles la plantilla del Hub en los entregables.
    - Evita menús superiores redundantes en páginas cortas (basta con marca + botón de vuelta al Hub y barra de progreso).

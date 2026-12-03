@@ -8,6 +8,7 @@
     "validate:skills": "python .agents/skills/skill-creator/scripts/quick_validate.py .agents/skills/generador-entregables && python .agents/skills/skill-creator/scripts/quick_validate.py .agents/skills/nter-design-system && python .agents/skills/skill-creator/scripts/quick_validate.py .agents/skills/skill-creator",
     "validate:hub": "node .agents/skills/nter-design-system/scripts/check_brand.js index.html assets/hub.css",
     "validate:data": "node scripts/validate-project.mjs",
-    "validate": "npm run validate:data && npm run validate:skills && npm run validate:hub"
+    "validate": "npm run validate:data && npm run validate:skills && npm run validate:hub",
+    "mail:bridge": "node scripts/mail-draft-bridge.mjs"
   }
 }

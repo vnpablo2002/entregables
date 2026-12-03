@@ -34,7 +34,7 @@ The system MUST distinguish 5 canonical deliverable types (`informe`, `video`, `
 - `video`: formato horizontal con reproducción en 1 clic, controles tipo editor (volumen, avance/retroceso por pasos/frames, timeline, velocidad) y exportación rápida a `.mp4`.
 - `presentacion`: formato vertical a modo de slides navegables con exportación en 1 clic a `.pptx`.
 - `tabla`: formato tabular interactivo (búsqueda/ordenación) exportable en 1 clic a Google Sheets (TSV al portapapeles + descarga CSV + apertura de `sheets.new`).
-- `correo`: formato vertical HTML preparado para cliente de correo **sin pie ni firma** (para preservar la firma del usuario) y acción en 1 clic para abrir borrador HTML (`.eml` con `X-Unsent: 1` + copia de HTML enriquecido).
+- `correo`: formato vertical HTML preparado para cliente de correo **sin pie ni firma** (para preservar la firma del usuario) y acción principal `data-dk-open-draft` en 1 clic (puente local Outlook COM `npm run mail:bridge` que inserta el HTML encima de la firma real, o copia de HTML enriquecido + apertura del redactor web; `.eml` solo como respaldo manual).
 
 ### Requirement: Specs-driven memory with OpenSpec
 The system SHALL document every deliverable in `openspec/` before or alongside implementation so requirements, style choice, deliverable type, and verification criteria persist outside chat history.

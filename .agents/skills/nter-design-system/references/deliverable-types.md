@@ -35,5 +35,6 @@ Este documento define cómo adaptar el **Nter Design System** (colores, tipograf
 - **Estilo NDS para email**: dentro de `[data-dk-email-body]` usar tablas HTML y estilos inline compatibles con Outlook/Gmail (paleta NDS exacta: `#100D25`, `#217BEE`, `#EC683E`, `#F4F4F7`, `border-radius: 0`, tipografía `Arial, Helvetica, sans-serif` como respaldo seguro).
 - **Regla crítica de firma**: **NUNCA** incluir pie de correo, despedida corporativa fija ni bloque de firma dentro de `[data-dk-email-body]` (el bloque informativo `.dk-mail-signature-guard` vive fuera del cuerpo exportable). Así se respeta siempre la firma configurada en el cliente de correo del usuario.
 - **Acciones en 1 clic**:
-  - `data-dk-export-eml`: descarga un borrador `.eml` con cabecera `X-Unsent: 1` y cuerpo `text/html; charset="UTF-8"` que Outlook / Apple Mail / Thunderbird abren directamente como borrador editable con el HTML maquetado.
-  - `data-dk-copy-email`: copia el HTML enriquecido (`text/html` + `text/plain`) al portapapeles para pegarlo directamente en Gmail Web / Outlook Web justo encima de la firma.
+  - **Principal (`data-dk-open-draft`)**: si está activo el puente local `npm run mail:bridge` (Outlook COM en Windows), abre el borrador en Outlook e inserta el HTML **directamente encima de la firma configurada**. Si no hay puente local, copia el HTML enriquecido (`text/html` + `text/plain`) al portapapeles y abre el redactor web (`outlook-web` / `gmail` / `mailto`, configurable con `data-email-provider`) listo para `Ctrl+V` encima de la firma.
+  - **Secundaria (`data-dk-copy-email`)**: copia solo el HTML enriquecido sin pie ni firma.
+  - **Respaldo manual (`data-dk-export-eml`)**: descarga un `.eml` (`X-Unsent: 1`) como respaldo manual offline.
