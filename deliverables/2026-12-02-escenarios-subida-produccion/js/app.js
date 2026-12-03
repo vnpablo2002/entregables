@@ -426,7 +426,6 @@
                   <span class="matrix-cell-point__badges">${badges.join("")}</span>
                 </span>
                 <span class="matrix-cell-scope ${isExclusive ? "matrix-cell-scope--na" : ""}">
-                <span class="matrix-cell-scope ${p.proOnly ? "matrix-cell-scope--na" : ""}">
                   <span class="matrix-cell-scope__mobile-label">Escenario 1 · PRE</span>
                   ${escapeHtml(p.preScope)}
                 </span>
