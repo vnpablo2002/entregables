@@ -62,6 +62,15 @@ function statusBadgeClass(status) {
   }
 }
 
+const DELIVERABLE_TYPES = [
+  { id: "informe", label: "Informe", hint: "A4 · PDF", icon: "M6 2h9l5 5v15H6V2zm9 0v5h5M9 12h6M9 16h6" },
+  { id: "video", label: "Vídeo", hint: "16:9 · MP4", icon: "M3 5h18v14H3V5zm7 4l5 3-5 3V9z" },
+  { id: "presentacion", label: "Presentación", hint: "Slides · PPTX", icon: "M4 3h16v18H4V3zm4 5h8M8 12h8M8 16h5" },
+  { id: "tabla", label: "Tabla", hint: "Google Sheets", icon: "M3 4h18v16H3V4zm0 5h18M9 9v11M15 9v11" },
+  { id: "correo", label: "Correo", hint: "HTML · Borrador", icon: "M3 5h18v14H3V5zm0 2l9 6 9-6" }
+];
+const TYPE_MAP = Object.fromEntries(DELIVERABLE_TYPES.map((t) => [t.id, t]));
+
 function statusLabel(status) {
   const labels = {
     final: "Final",
@@ -79,7 +88,6 @@ function renderHub() {
   const styleMap = Object.fromEntries(styles.map((s) => [s.id, s]));
   const deliverables = loadDeliverables();
 
-  const types = [...new Set(deliverables.map((d) => d.type))].sort();
   const statuses = [...new Set(deliverables.map((d) => d.status))].sort();
   const builtAt = new Date().toISOString().slice(0, 10);
 
@@ -95,17 +103,21 @@ function renderHub() {
             .map((item) => {
               const styleObj = styleMap[item.style];
               const styleName = styleObj ? styleObj.name : item.style;
+              const typeObj = TYPE_MAP[item.type] || { id: item.type, label: item.type, hint: "", icon: "M6 2h12v20H6V2z" };
               const tagsLine = item.tags.slice(0, 4).join(" · ");
-              const searchBlob = [item.title, item.summary, item.style, styleName, item.type, item.status, ...item.tags]
+              const searchBlob = [item.title, item.summary, item.style, styleName, item.type, typeObj.label, typeObj.hint, item.status, ...item.tags]
                 .join(" ")
                 .toLowerCase();
 
               return `<article class="hub-card nds-lift-card" data-card="true" data-style="${escapeHtml(item.style)}" data-type="${escapeHtml(item.type)}" data-status="${escapeHtml(item.status)}" data-search="${escapeHtml(searchBlob)}">
                 <div class="hub-card__top">
-                  <span class="nds-badge nds-badge--subtle">${escapeHtml(styleName)}</span>
+                  <span class="hub-type-pill hub-type-pill--${escapeHtml(item.type)}">
+                    <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${typeObj.icon}"/></svg>
+                    ${escapeHtml(typeObj.label)}${typeObj.hint ? ` · ${escapeHtml(typeObj.hint)}` : ""}
+                  </span>
                   <span class="nds-badge ${statusBadgeClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span>
                 </div>
-                <p class="hub-card__meta">${escapeHtml(item.date || "Sin fecha")} · ${escapeHtml(item.type)}</p>
+                <p class="hub-card__meta">${escapeHtml(item.date || "Sin fecha")} · ${escapeHtml(styleName)}</p>
                 <h3 class="hub-card__title">${escapeHtml(item.title)}</h3>
                 <p class="hub-card__summary">${escapeHtml(item.summary)}</p>
                 ${tagsLine ? `<p class="hub-card__tags">${escapeHtml(tagsLine)}</p>` : ""}
@@ -231,7 +243,7 @@ function renderHub() {
             <label class="nds-field__label" for="filter-type">Tipo</label>
             <select class="nds-select" id="filter-type">
               <option value="">Todos los tipos</option>
-              ${types.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("")}
+              ${DELIVERABLE_TYPES.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)} (${escapeHtml(t.hint)})</option>`).join("")}
             </select>
             <svg class="nds-icon nds-field__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>

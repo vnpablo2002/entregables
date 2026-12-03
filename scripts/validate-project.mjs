@@ -42,6 +42,10 @@ if (!fs.existsSync(registryPath)) {
         for (const req of ["id", "title", "summary", "date", "style", "type", "status", "entry"]) {
           if (!d[req]) errors.push(`deliverables/${entry.name}/deliverable.json sin campo '${req}'`);
         }
+        const VALID_TYPES = new Set(["informe", "video", "presentacion", "tabla", "correo"]);
+        if (d.type && !VALID_TYPES.has(d.type)) {
+          errors.push(`deliverables/${entry.name} usa tipo no válido '${d.type}' (válidos: ${[...VALID_TYPES].join(", ")})`);
+        }
         if (d.style && !ids.has(d.style)) {
           errors.push(`deliverables/${entry.name} usa estilo no registrado: '${d.style}'`);
         }

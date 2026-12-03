@@ -214,6 +214,50 @@ body {
   justify-content: space-between;
   gap: var(--spacing-sm);
   margin-bottom: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.hub-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  background: var(--color-blue-light);
+  color: var(--color-blue-dark);
+}
+
+.hub-type-pill .nds-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.hub-type-pill--video {
+  background: var(--color-red-light);
+  color: var(--color-red-dark);
+}
+
+.hub-type-pill--presentacion {
+  background: var(--color-orange-light);
+  color: var(--color-orange-dark);
+}
+
+.hub-type-pill--tabla {
+  background: var(--color-success-light);
+  color: var(--color-success-dark);
+}
+
+.hub-type-pill--correo {
+  background: var(--color-gray-100);
+  color: var(--color-black);
 }
 
 .hub-card__meta {

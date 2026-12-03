@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="../../assets/styles/nter/nter-tokens.css">
   <link rel="stylesheet" href="../../assets/styles/nter/nter-components.css">
   <link rel="stylesheet" href="../../assets/styles/nter/nter-motion.css">
+  <link rel="stylesheet" href="../../assets/deliverable-kit.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="../../assets/styles/nter/nter-components.js" defer></script>
   <script src="../../assets/styles/nter/nter-motion.js" defer></script>
+  <script src="../../assets/deliverable-kit.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -28,10 +30,15 @@
         <a class="exec-topbar__logo" href="../../index.html">
           <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
         </a>
-        <a class="exec-back nds-arrow-hover" href="../../index.html">
-          <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
-          Volver al Hub
-        </a>
+        <div class="exec-topbar__actions">
+          <button type="button" class="nds-btn nds-btn--primary nds-btn--sm" data-dk-export-pdf="DaTRix-Escenarios-Subida-Produccion.pdf">
+            Exportar PDF
+          </button>
+          <a class="exec-back nds-arrow-hover" href="../../index.html">
+            <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+            Volver al Hub
+          </a>
+        </div>
       </div>
 
       <div class="exec-hero__body" data-nds-reveal>

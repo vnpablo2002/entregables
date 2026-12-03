@@ -1,8 +1,8 @@
 ---
 name: nter-design-system
-description: 'Nter Design System — sistema de diseño flexible y vivo de Nter (NWorld, Nfq, Nforce): identidad visual (paleta Light/Normal/Dark, Sora + Instrument Sans, geometría ortogonal), selector contextual de componentes para cualquier tipo de entregable (comparativas, dashboards, informes, presentaciones, hubs), capa de movimiento e interacciones (nter-motion.css/js) y validador check_brand.js. Úsalo como estilo seleccionado desde generador-entregables o cuando el usuario pida el estilo Nter o corporativo. NO lo apliques si el usuario eligió otro estilo en styles/registry.json.'
+description: 'Nter Design System — sistema de diseño flexible y vivo de Nter (NWorld, Nfq, Nforce): identidad visual (paleta Light/Normal/Dark, Sora + Instrument Sans, geometría ortogonal), selector contextual de componentes, adaptación a los 5 tipos de entregable (informe A4/PDF, video editor/MP4, presentacion vertical/PPTX, tabla/Google Sheets, correo HTML sin firma), capa de movimiento (nter-motion.css/js) y validador check_brand.js. Úsalo como estilo seleccionado desde generador-entregables o cuando el usuario pida el estilo Nter o corporativo. NO lo apliques si el usuario eligió otro estilo en styles/registry.json.'
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   category: "design-system"
   author: "David Torres Lopez"
   style_id: "nter"
@@ -122,21 +122,24 @@ Tamaños de la guía: **Small** (favicons, iconografía, firmas) · **Medium** (
 
 ## Componentes y selección contextual (guía flexible)
 
-El sistema no es una plantilla fija: es una **caja de piezas con criterio de uso**. Antes de maquetar un entregable:
-1. **Abre `references/patterns.md`** para elegir la arquitectura adecuada al tipo de entregable (comparativa ejecutiva, dashboard, informe largo, presentación, hub), el componente correcto para cada necesidad de información y las reglas anti-sobrecarga (máx. 1 badge por fila, sin menús superiores inútiles, detalles profundos en modal/drawer).
-2. **Abre `references/components.md`** cuando vayas a implementar uno de los 20 componentes base (`nds-*`) para usar su marcado semántico exacto.
+El sistema no es una plantilla fija: es una **caja de piezas con criterio de uso** adaptable a los 5 tipos oficiales de entregable (`informe`, `video`, `presentacion`, `tabla`, `correo`). Antes de maquetar:
+1. **Abre `references/deliverable-types.md`** para aplicar la estructura, orientación y botones de exportación en 1 clic propios del tipo de entregable (`assets/deliverable-kit.css` + `assets/deliverable-kit.js`).
+2. **Abre `references/patterns.md`** para elegir el componente correcto según el contexto y respetar las reglas anti-sobrecarga (máx. 1 badge por fila, sin menús superiores inútiles, detalles profundos en modal/drawer).
+3. **Abre `references/components.md`** cuando vayas a implementar uno de los 20 componentes base (`nds-*`) para usar su marcado semántico exacto.
 
 Componentes base en `assets/nter-components.css` + `assets/nter-components.js`: botones · header · heading · text link · acordeón exclusivo · paginación · key facts · tabla · input · toggle · checkbox · radio · tabs · badge · filter tags · filter bar · breadcrumbs · slider dots · bullet cards · bloques de contenido · tarjetas (`nds-card`) · alertas · footer.
 
 Primitivas interactivas y de composición en `assets/nter-motion.css` + `assets/nter-motion.js`: `nds-scroll-progress` · `nds-magic-dark` · `nds-lift-card` · `nds-seg-tabs` · `nds-magic-dialog` · `data-nds-reveal` · `data-nds-stagger` · `data-nds-count`.
 
+Primitivas por tipo de entregable en `assets/deliverable-kit.css` + `assets/deliverable-kit.js`: `dk-toolbar` · `dk-a4-stack`/`dk-a4-page` + `data-dk-export-pdf` · `dk-video-shell` + `data-dk-export-mp4` · `dk-slides-stack`/`dk-slide` + `data-dk-export-pptx` · `dk-table-wrap` + `data-dk-export-sheets`/`csv` · `dk-mail-shell` (sin pie/firma) + `data-dk-export-eml`/`copy-email`.
+
 **Regla de composición libre:** puedes componer componentes nuevos (matrices comparativas, tarjetas de decisión, drawers, timelines, KPI strips, command palettes) siempre que respeten los 4 pilares (radio 0, tokens reales `--color-white`/`--color-black`/`--font-family-heading`, contraste correcto y transiciones fluidas) y pasen `check_brand.js`.
 
 ## Flujo de trabajo
 
-1. **Define el formato y selecciona piezas** consultando `references/patterns.md` (arquitectura + componentes + presupuesto visual). Si el stack no es HTML/CSS puro, abre `references/frameworks.md`.
+1. **Identifica el tipo de entregable** (`informe`, `video`, `presentacion`, `tabla`, `correo`) y consulta `references/deliverable-types.md` + `references/patterns.md`. Si el stack no es HTML/CSS puro, abre `references/frameworks.md`.
 2. **Instala la base antes de escribir componentes.**
-   - Web: enlaza `nter-tokens.css`, `nter-components.css`, `nter-motion.css`, `nter-components.js` y `nter-motion.js` (desde `assets/styles/nter/` si está dentro del Hub, o copiados al entregable), carga Sora + Instrument Sans, logos desde `assets/logos/` y `nter-symbol.svg` como favicon.
+   - Web: enlaza `nter-tokens.css`, `nter-components.css`, `nter-motion.css`, `../../assets/deliverable-kit.css`, `nter-components.js`, `nter-motion.js` y `../../assets/deliverable-kit.js`, carga Sora + Instrument Sans, logos desde `assets/logos/` y `nter-symbol.svg` como favicon.
    - Tailwind: añade además `assets/tailwind.preset.js`.
    - El resto de entornos: traslada los valores de `tokens.json`.
 3. **Construye con roles, claridad y movimiento — nunca sobrecargues.** Usa `var(--color-…)`, `var(--spacing-…)` y `var(--font-…)`, respeta el presupuesto de badges y evita navegación redundante.

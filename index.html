@@ -89,7 +89,7 @@
             <label class="nds-field__label" for="filter-type">Tipo</label>
             <select class="nds-select" id="filter-type">
               <option value="">Todos los tipos</option>
-              <option value="informe">informe</option>
+              <option value="informe">Informe (A4 · PDF)</option><option value="video">Vídeo (16:9 · MP4)</option><option value="presentacion">Presentación (Slides · PPTX)</option><option value="tabla">Tabla (Google Sheets)</option><option value="correo">Correo (HTML · Borrador)</option>
             </select>
             <svg class="nds-icon nds-field__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
@@ -108,12 +108,15 @@
       </div>
 
       <div class="hub-grid" id="deliverables-grid" data-nds-stagger>
-          <article class="hub-card nds-lift-card" data-card="true" data-style="nter" data-type="informe" data-status="final" data-search="datrix · escenarios de subida a producción comparativa interactiva de los escenarios pre y pro para la subida a producción de datrix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto. nter nter design system informe final datrix produccion arquitectura pre-vs-pro">
+          <article class="hub-card nds-lift-card" data-card="true" data-style="nter" data-type="informe" data-status="final" data-search="datrix · escenarios de subida a producción comparativa interactiva de los escenarios pre y pro para la subida a producción de datrix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto. nter nter design system informe informe a4 · pdf final datrix produccion arquitectura pre-vs-pro">
                 <div class="hub-card__top">
-                  <span class="nds-badge nds-badge--subtle">Nter Design System</span>
+                  <span class="hub-type-pill hub-type-pill--informe">
+                    <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm9 0v5h5M9 12h6M9 16h6"/></svg>
+                    Informe · A4 · PDF
+                  </span>
                   <span class="nds-badge nds-badge--success">Final</span>
                 </div>
-                <p class="hub-card__meta">2026-12-02 · informe</p>
+                <p class="hub-card__meta">2026-12-02 · Nter Design System</p>
                 <h3 class="hub-card__title">DaTRix · Escenarios de Subida a Producción</h3>
                 <p class="hub-card__summary">Comparativa interactiva de los escenarios PRE y PRO para la subida a producción de DaTRix, con tarjetas flotantes de detalle técnico, riesgos y preguntas abiertas por cada punto.</p>
                 <p class="hub-card__tags">datrix · produccion · arquitectura · pre-vs-pro</p>
@@ -146,8 +149,8 @@
           <span class="nds-badge nds-badge--solid-orange">Por defecto</span>
         </div>
         <h3 class="hub-style-card__title">Nter Design System</h3>
-        <p class="hub-style-card__desc">Identidad visual oficial de Nter (NWorld, Nfq, Nforce): geometría ortogonal (radius 0), paleta Light/Normal/Dark, Sora + Instrument Sans y 20 componentes nds-*.</p>
-        <p class="hub-style-card__meta">Formatos: html, dashboard, informe, presentacion, landing</p>
+        <p class="hub-style-card__desc">Identidad visual oficial de Nter (NWorld, Nfq, Nforce): geometría ortogonal (radius 0), paleta Light/Normal/Dark, Sora + Instrument Sans, capa de movimiento y adaptación a los 5 tipos de entregable.</p>
+        <p class="hub-style-card__meta">Formatos: informe, video, presentacion, tabla, correo</p>
       </article>
       </div>
     </section>

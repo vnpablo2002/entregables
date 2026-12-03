@@ -18,6 +18,14 @@ body {
   gap: var(--spacing-lg);
   padding-block: var(--spacing-lg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+
+.exec-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
 }
 
 .exec-topbar__logo img {

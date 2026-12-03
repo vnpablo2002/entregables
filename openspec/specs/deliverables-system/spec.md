@@ -28,8 +28,16 @@ The system MUST store every deliverable inside `deliverables/YYYY-MM-DD-<slug>/`
 - **WHEN** se ejecuta `npm run validate:data`
 - **THEN** cada carpeta en `deliverables/` MUST contener `deliverable.json` con `id`, `title`, `summary`, `date`, `style`, `type`, `status` y `entry` apuntando a un archivo existente, y `style` MUST existir en `styles/registry.json`.
 
+### Requirement: Canonical deliverable types and native exports
+The system MUST distinguish 5 canonical deliverable types (`informe`, `video`, `presentacion`, `tabla`, `correo`) in `deliverable.json` (`type`), in the Hub UI, and in every registered design system skill:
+- `informe`: formato vertical visual estilo páginas A4 con botón de exportación en 1 clic a `.pdf`.
+- `video`: formato horizontal con reproducción en 1 clic, controles tipo editor (volumen, avance/retroceso por pasos/frames, timeline, velocidad) y exportación rápida a `.mp4`.
+- `presentacion`: formato vertical a modo de slides navegables con exportación en 1 clic a `.pptx`.
+- `tabla`: formato tabular interactivo (búsqueda/ordenación) exportable en 1 clic a Google Sheets (TSV al portapapeles + descarga CSV + apertura de `sheets.new`).
+- `correo`: formato vertical HTML preparado para cliente de correo **sin pie ni firma** (para preservar la firma del usuario) y acción en 1 clic para abrir borrador HTML (`.eml` con `X-Unsent: 1` + copia de HTML enriquecido).
+
 ### Requirement: Specs-driven memory with OpenSpec
-The system SHALL document every deliverable in `openspec/` before or alongside implementation so requirements, style choice, and verification criteria persist outside chat history.
+The system SHALL document every deliverable in `openspec/` before or alongside implementation so requirements, style choice, deliverable type, and verification criteria persist outside chat history.
 
 #### Scenario: New deliverable workflow
 - **WHEN** se crea un nuevo entregable

@@ -5,13 +5,13 @@
     {
       "id": "nter",
       "name": "Nter Design System",
-      "description": "Identidad visual oficial de Nter (NWorld, Nfq, Nforce): geometría ortogonal (radius 0), paleta Light/Normal/Dark, Sora + Instrument Sans y 20 componentes nds-*.",
+      "description": "Identidad visual oficial de Nter (NWorld, Nfq, Nforce): geometría ortogonal (radius 0), paleta Light/Normal/Dark, Sora + Instrument Sans, capa de movimiento y adaptación a los 5 tipos de entregable.",
       "skill": "nter-design-system",
       "skillPath": ".agents/skills/nter-design-system/SKILL.md",
       "assetsDir": ".agents/skills/nter-design-system/assets",
       "validator": "node .agents/skills/nter-design-system/scripts/check_brand.js",
       "tokens": ".agents/skills/nter-design-system/assets/tokens.json",
-      "formats": ["html", "dashboard", "informe", "presentacion", "landing"],
+      "formats": ["informe", "video", "presentacion", "tabla", "correo"],
       "previewColors": ["#217BEE", "#100D25", "#EC683E", "#D13B5F", "#F4F4F7"],
       "status": "active"
     }

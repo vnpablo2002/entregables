@@ -1,0 +1,427 @@
+/* ==========================================================================
+   Deliverable Kit — Estilos adaptables a los 5 tipos de entregable
+   Compatible con cualquier design system vía variables --dk-* (fallback NDS).
+   ========================================================================== */
+
+:root {
+  --dk-bg: var(--color-gray-50);
+  --dk-surface: var(--color-white);
+  --dk-ink: var(--color-black);
+  --dk-muted: var(--color-gray-400);
+  --dk-border: var(--color-gray-200);
+  --dk-accent: var(--color-blue-normal);
+  --dk-accent-hover: var(--color-blue-normal-hover);
+  --dk-accent-soft: var(--color-blue-light);
+  --dk-radius: 0px;
+}
+
+/* Barra de acciones / exportación en 1 clic */
+.dk-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  margin-bottom: var(--spacing-xl);
+}
+
+.dk-toolbar__info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-ui);
+  color: var(--dk-muted);
+}
+
+.dk-toolbar__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--dk-ink);
+  padding: 4px 8px;
+  background: var(--dk-accent-soft);
+}
+
+.dk-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* Toast de confirmación */
+.dk-toast {
+  position: fixed;
+  right: var(--spacing-xl);
+  bottom: var(--spacing-xl);
+  z-index: 1200;
+  background: var(--dk-ink);
+  color: var(--color-white);
+  border-left: 4px solid var(--dk-accent);
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-ui);
+  box-shadow: var(--shadow-lg);
+  max-width: 380px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.dk-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   TIPO 1: INFORME (Vertical estilo páginas A4 + exportación PDF 1 clic)
+   ========================================================================== */
+.dk-a4-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  max-width: 210mm;
+  margin-inline: auto;
+}
+
+.dk-a4-page {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-xxl);
+  position: relative;
+}
+
+.dk-a4-page__footer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--dk-border);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-micro);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--dk-muted);
+}
+
+/* ==========================================================================
+   TIPO 2: VIDEO (Horizontal 16:9 + controles estilo editor + exportar MP4)
+   ========================================================================== */
+.dk-video-shell {
+  max-width: 1120px;
+  margin-inline: auto;
+  background: var(--dk-ink);
+  border: 1px solid var(--dk-border);
+  color: var(--color-white);
+}
+
+.dk-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-black);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.dk-video-stage video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.dk-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 13, 37, 0.35);
+  transition: opacity 200ms ease;
+}
+
+.dk-video-stage.is-playing .dk-video-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dk-video-play-btn {
+  width: 68px;
+  height: 68px;
+  background: var(--dk-accent);
+  color: var(--color-white);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.dk-video-play-btn:hover {
+  background: var(--dk-accent-hover);
+  transform: scale(1.05);
+}
+
+.dk-video-editor {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-gray-600);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.dk-video-timeline {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.dk-video-scrubber {
+  flex: 1;
+  accent-color: var(--dk-accent);
+  cursor: pointer;
+}
+
+.dk-video-timecode {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-gray-200);
+  white-space: nowrap;
+}
+
+.dk-video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.dk-video-group {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-wrap: wrap;
+}
+
+.dk-video-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 6px 10px;
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.dk-video-btn:hover {
+  background: var(--dk-accent);
+  border-color: var(--dk-accent);
+}
+
+.dk-video-volume {
+  width: 96px;
+  accent-color: var(--dk-accent);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   TIPO 3: PRESENTACIÓN (Slides verticales + exportación PPTX 1 clic)
+   ========================================================================== */
+.dk-slides-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.dk-slide {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 3 / 4;
+  padding: var(--spacing-huge) var(--spacing-xxl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.dk-slide--dark {
+  background: var(--dk-ink);
+  color: var(--color-white);
+  border-color: var(--dk-ink);
+}
+
+.dk-slide__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--dk-muted);
+}
+
+/* ==========================================================================
+   TIPO 4: TABLA (Tabla interactiva + exportación a Google Sheets 1 clic)
+   ========================================================================== */
+.dk-table-wrap {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  overflow-x: auto;
+}
+
+.dk-table-search {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--dk-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.dk-table-sort-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  transition: color 180ms ease;
+}
+
+.dk-table-sort-btn:hover {
+  color: var(--dk-accent);
+}
+
+/* ==========================================================================
+   TIPO 5: CORREO (HTML vertical sin pie/firma + borrador 1 clic)
+   ========================================================================== */
+.dk-mail-shell {
+  max-width: 680px;
+  margin-inline: auto;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.dk-mail-meta {
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--dk-bg);
+  border-bottom: 1px solid var(--dk-border);
+  display: grid;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-ui);
+}
+
+.dk-mail-meta__row {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.dk-mail-meta__label {
+  font-size: var(--font-size-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--dk-muted);
+  min-width: 72px;
+}
+
+.dk-mail-body {
+  padding: var(--spacing-xl);
+}
+
+.dk-mail-signature-guard {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  background: var(--color-gray-50);
+  border-top: 1px dashed var(--dk-border);
+  font-size: var(--font-size-micro);
+  color: var(--dk-muted);
+}
+
+/* ==========================================================================
+   IMPRESIÓN / EXPORTACIÓN A PDF (A4 vertical limpio)
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: var(--color-white) !important;
+  }
+
+  .nds-scroll-progress,
+  .dk-toolbar,
+  .dk-toast,
+  .exec-topbar,
+  .explorer-bar,
+  .doc-footer,
+  .hub-header,
+  .hub-footer,
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  .dk-a4-stack {
+    max-width: none;
+    gap: 0;
+  }
+
+  .dk-a4-page {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    break-after: page;
+  }
+
+  .dk-a4-page:last-child {
+    break-after: auto;
+  }
+
+  .decision-card,
+  .context-card,
+  .matrix-block,
+  .matrix-row-item {
+    break-inside: avoid;
+  }
+
+  [data-nds-reveal],
+  [data-nds-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

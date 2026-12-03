@@ -35,8 +35,13 @@ Antes de escribir el HTML del entregable:
 3. Si el usuario solo pidió un ajuste menor a un entregable existente, actualiza su spec existente en `openspec/specs/<slug>/spec.md` o crea un cambio delta en `openspec/changes/`.
 
 ### 3. Cargar y aplicar la skill del estilo seleccionado
-1. Lee el `SKILL.md` indicado en `skillPath` del estilo seleccionado en `styles/registry.json` (por ejemplo, `skill://nter-design-system` → `.agents/skills/nter-design-system/SKILL.md`) y su guía contextual de componentes (`references/patterns.md` si existe). Verifica siempre los nombres exactos de variables CSS en su archivo de tokens (`--color-white`, `--color-black`, `--font-family-heading`).
-2. Usa la guía contextual del estilo para seleccionar los componentes y la arquitectura adecuados al formato del entregable (comparativa ejecutiva, dashboard, informe largo, presentación, hub), aplicando su capa de movimiento/interacción (`nter-motion.css` + `nter-motion.js` cuando el estilo es `nter`).
+1. Lee el `SKILL.md` indicado en `skillPath` del estilo seleccionado en `styles/registry.json` (por ejemplo, `skill://nter-design-system` → `.agents/skills/nter-design-system/SKILL.md`), su guía de tipos (`references/deliverable-types.md`) y su guía contextual de componentes (`references/patterns.md`). Verifica siempre los nombres exactos de variables CSS en su archivo de tokens (`--color-white`, `--color-black`, `--font-family-heading`).
+2. **Identifica el tipo de entregable** (`informe`, `video`, `presentacion`, `tabla` o `correo`) y enlaza siempre `../../assets/deliverable-kit.css` y `../../assets/deliverable-kit.js` junto con el estilo elegido para garantizar la orientación y exportación en 1 clic:
+   - `informe`: formato vertical visual estilo A4 + botón `data-dk-export-pdf` (`.pdf`).
+   - `video`: formato horizontal 16:9 con reproducción en 1 clic, controles tipo editor (volumen, paso atrás/adelante, timeline, velocidad) + botón `data-dk-export-mp4` (`.mp4`).
+   - `presentacion`: formato vertical a modo de slides (`.dk-slide`) + botón `data-dk-export-pptx` (`.pptx`).
+   - `tabla`: formato tabular interactivo + botones `data-dk-export-sheets` / `data-dk-export-csv` (Google Sheets).
+   - `correo`: formato vertical HTML para cliente de correo **sin pie ni firma** dentro de `[data-dk-email-body]` + botones `data-dk-export-eml` (borrador `.eml` con `X-Unsent: 1`) y `data-dk-copy-email` (HTML enriquecido).
 3. **Simplicidad y foco visual**:
    - NO recicles la plantilla del Hub en los entregables.
    - Evita menús superiores redundantes en páginas cortas (basta con marca + botón de vuelta al Hub y barra de progreso).
@@ -73,10 +78,9 @@ deliverables/
 }
 ```
 
-Valores recomendados:
-- `type`: `"informe"` | `"dashboard"` | `"presentacion"` | `"landing"` | `"prototipo"` | `"documento"`
+Valores obligatorios:
+- `type`: `"informe"` | `"video"` | `"presentacion"` | `"tabla"` | `"correo"` (validado por `npm run validate:data`)
 - `status`: `"borrador"` | `"en-revision"` | `"final"` | `"archivado"`
-
 > Cada entregable debe funcionar abriendo su `index.html` directamente (rutas relativas internas dentro de su carpeta o hacia `../../assets/styles/<style>/`).
 
 ### 5. Sincronizar OpenSpec, regenerar el Hub y validar
