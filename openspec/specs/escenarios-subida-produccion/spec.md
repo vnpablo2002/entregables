@@ -22,7 +22,7 @@ The deliverable SHALL present both deployment scenarios for DaTRix side by side 
 
 #### Scenario: MCP y agentes en Caikem
 - **WHEN** se consulta cualquiera de las dos propuestas
-- **THEN** se indica que todos los MCP y agentes están en Caikem; los entornos previstos siguen siendo PRE para el primer escenario y PRE y PRO para el segundo.
+- **THEN** se indica que todos los MCP y agentes están en Caikem en ambas propuestas.
 - **AND** la ubicación confirmada no implica por sí sola que esté confirmada la disponibilidad de cada recurso por entorno.
 
 #### Scenario: Key Vault confirmado en PRO
