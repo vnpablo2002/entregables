@@ -4,7 +4,7 @@
       block: "A. Infraestructura",
       title: "MCP Databricks",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "expanded",
       preScope: "MCP Databricks de PRE.",
       proScope: "MCP Databricks de PRE y MCP Databricks de PRO (hosteados por la plataforma Caikem).",
       summary: "Despliegue y consumo del servidor MCP de Databricks segregado por entorno dentro de la plataforma Caikem.",
@@ -24,7 +24,7 @@
       block: "A. Infraestructura",
       title: "Generar Lakebase",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "expanded",
       preScope: "Generar Lakebase de PRE.",
       proScope: "Generar Lakebase de PRE y generar Lakebase de PRO.",
       summary: "Base de datos Lakebase por entorno para almacenar el estado de casos de uso, rutas de SharePoint y persistencia de conversaciones.",
@@ -42,7 +42,7 @@
       block: "A. Infraestructura",
       title: "Key Vault",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "pending",
       preScope: "Key Vault a PRE.",
       proScope: "Key Vault a PRE (en la valoración técnica se indica llevar Key Vault a PRE y PRO).",
       summary: "Gestión centralizada y segregada de secretos, credenciales y certificados de la plataforma.",
@@ -61,7 +61,7 @@
       block: "A. Infraestructura",
       title: "Identidades de DevOps con SPN",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Sustituir el PAT personal de Javier por un SPN para DevOps.",
       proScope: "Sustituir el PAT personal de Javier por un SPN para DevOps.",
       summary: "Eliminación del PAT personal en conexiones hacia Azure DevOps y aplicación de principio de mínimo privilegio.",
@@ -79,7 +79,7 @@
       block: "A. Infraestructura",
       title: "Identidades de Agentes con SPN",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "expanded",
       preScope: "Sustituir el PAT de Javier por SPN de agentes → Añadir SPN PRE.",
       proScope: "Sustituir el PAT de Javier por SPN de agentes → Añadir SPN PRE y añadir SPN PRO.",
       summary: "Identidades dedicadas por entorno para la ejecución de los agentes de DaTRix y acceso controlado a Foundry y servicios.",
@@ -98,7 +98,7 @@
       block: "A. Infraestructura",
       title: "Aplicación en Corp-PRO, App Registry y segregación",
       hasAssessment: true,
-      proOnly: true,
+      proScopeType: "exclusive",
       preScope: "No aplica en Escenario 1 (solo entorno PRE).",
       proScope: "Crear la aplicación en Corp-PRO (SPN como owner); registrarla en App Registry para accesos contra Graph y Entra ID; validar identidades y su segregación.",
       summary: "Alta productiva de la aplicación DaTRix en Corp-PRO con registro formal en Entra ID y validación de permisos.",
@@ -118,7 +118,7 @@
       block: "A. Infraestructura",
       title: "Agentes sobre Foundry en PRO",
       hasAssessment: true,
-      proOnly: true,
+      proScopeType: "exclusive",
       preScope: "No aplica en Escenario 1 (agentes en DEV/PRE de Caikem).",
       proScope: "Desplegar y consumir agentes sobre Foundry en PRO (hosteados por la plataforma Caikem).",
       summary: "Promoción de los agentes (como especificador-casos-uso e intake-casos-uso) al entorno Foundry de producción.",
@@ -138,7 +138,7 @@
       block: "B. Funcionalidades Caso de Uso",
       title: "Proceso de Generación de Especificaciones",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Incluido como funcionalidad core solicitada antes de salida productiva.",
       proScope: "Incluido como funcionalidad core solicitada antes de salida productiva.",
       summary: "Módulo conversacional integrado en DaTRix para que usuarios funcionales generen y refinen especificaciones de casos de uso y evolutivos junto con la pipeline de normalización.",
@@ -162,7 +162,7 @@
       block: "B. Funcionalidades Caso de Uso",
       title: "Calidad de Pendientes",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Resolver deuda de backlog antes de salida.",
       proScope: "Resolver deuda de backlog antes de salida.",
       summary: "Mejora de la claridad y pertinencia de los puntos pendientes detectados por los agentes.",
@@ -180,7 +180,7 @@
       block: "B. Funcionalidades Caso de Uso",
       title: "Fallo en creaciones de Caso de Uso",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Corregir detección y manejo de errores al crear casos de uso.",
       proScope: "Corregir detección y manejo de errores al crear casos de uso.",
       summary: "Detección fiable y feedback claro en la aplicación cuando falla el alta de un nuevo caso de uso.",
@@ -197,7 +197,7 @@
       block: "B. Funcionalidades Caso de Uso",
       title: "Fallbacks",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Cubrir los fallbacks más representativos, con foco en evolutivos.",
       proScope: "Cubrir los fallbacks más representativos, con foco en evolutivos.",
       summary: "Mecanismos de marcha atrás y recuperación controlada para proteger la usabilidad ante fallos o cambios.",
@@ -214,7 +214,7 @@
       block: "B. Funcionalidades Caso de Uso",
       title: "Evolución Front End para los cambios sufridos",
       hasAssessment: false,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Adaptar la interfaz de Caso de Uso a las nuevas funcionalidades y flujos.",
       proScope: "Adaptar la interfaz de Caso de Uso a las nuevas funcionalidades y flujos.",
       summary: "Actualización del frontend de Casos de Uso para integrar el chat de especificaciones, la revisión en dos niveles, los botones de evolutivos y los estados de error/fallback.",
@@ -230,7 +230,7 @@
       block: "C. Funcionalidades BI",
       title: "Front End (BI)",
       hasAssessment: false,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Adecuación del Front End del módulo de BI.",
       proScope: "Adecuación del Front End del módulo de BI.",
       summary: "Evolución y puesta a punto de la interfaz del flujo de BI en DaTRix para la subida productiva.",
@@ -248,7 +248,7 @@
       block: "D. Funcionalidades Comunes",
       title: "Persistencia en Memoria (logs e historial)",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Persistencia de logs de acciones e historial de conversaciones.",
       proScope: "Persistencia de logs de acciones e historial de conversaciones. ¿Hay memoria de BI? [Preguntar a Jesús]",
       summary: "Sustituir el cacheo volátil de la app por persistencia en Lakebase para retomar chats y mantener trazabilidad de acciones.",
@@ -269,7 +269,7 @@
       block: "D. Funcionalidades Comunes",
       title: "Escrituras y lecturas de SharePoint",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Asegurar lecturas y escrituras robustas contra SharePoint.",
       proScope: "Asegurar lecturas y escrituras robustas contra SharePoint.",
       summary: "Gestión fiable de carpetas y documentos en SharePoint tanto en alta desde cero como en evolutivos y retroalimentación.",
@@ -288,7 +288,7 @@
       block: "E. Nice-to-have",
       title: "Concurrencias",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Nice-to-have: control de concurrencia sobre un mismo caso de uso.",
       proScope: "Nice-to-have: control de concurrencia sobre un mismo caso de uso.",
       summary: "Protección de secciones críticas, visibilidad compartida del historial y control ante ediciones simultáneas en un mismo caso de uso.",
@@ -310,7 +310,7 @@
       block: "E. Nice-to-have",
       title: "Guardarraíles / Evaluaciones en el CI de Agentes",
       hasAssessment: true,
-      proOnly: false,
+      proScopeType: "common",
       preScope: "Nice-to-have: baterías de evaluación y guardarraíles integrados en CI.",
       proScope: "Nice-to-have: baterías de evaluación y guardarraíles integrados en CI.",
       summary: "Conjuntos de test automatizados para medir alineamiento y robustez de guardarraíles más allá del gasto.",
@@ -381,8 +381,8 @@
       .replace(/"/g, "&quot;");
   }
 
-  function hasProDifference(p) {
-    return Boolean(p.proOnly || p.preScope !== p.proScope);
+  function isProDifferential(p) {
+    return p.proScopeType === "exclusive" || p.proScopeType === "expanded";
   }
 
   function renderMatrix() {
@@ -394,7 +394,7 @@
         const visibleIds = block.ids.filter((id) => {
           const p = POINTS[id];
           if (!p) return false;
-          if (onlyProDiff && !hasProDifference(p)) return false;
+          if (onlyProDiff && !isProDifferential(p)) return false;
           if (onlyQuestions && p.openQuestions.length === 0) return false;
           return true;
         });
@@ -403,12 +403,14 @@
         const rowsHtml = visibleIds
           .map((id) => {
             const p = POINTS[id];
-            const isDiff = hasProDifference(p);
+            const isExclusive = p.proScopeType === "exclusive";
             const badges = [];
-            if (p.proOnly) {
+            if (isExclusive) {
               badges.push('<span class="nds-badge nds-badge--solid-orange">Solo PRO</span>');
-            } else if (isDiff) {
+            } else if (p.proScopeType === "expanded") {
               badges.push('<span class="nds-badge nds-badge--solid-blue">Amplía en PRO</span>');
+            } else if (p.proScopeType === "pending") {
+              badges.push('<span class="nds-badge nds-badge--warning">PRO por confirmar</span>');
             }
             if (p.openQuestions.length > 0) {
               badges.push('<span class="nds-badge nds-badge--warning">Pregunta abierta</span>');
@@ -418,11 +420,12 @@
             }
 
             return `<li class="matrix-row-item">
-              <button type="button" class="matrix-row-btn ${p.proOnly ? "matrix-row-btn--pro" : ""}" data-point-id="${escapeHtml(id)}">
+              <button type="button" class="matrix-row-btn ${isExclusive ? "matrix-row-btn--pro" : ""}" data-point-id="${escapeHtml(id)}">
                 <span class="matrix-cell-point">
                   <span class="matrix-cell-point__title">${escapeHtml(p.title)}</span>
                   <span class="matrix-cell-point__badges">${badges.join("")}</span>
                 </span>
+                <span class="matrix-cell-scope ${isExclusive ? "matrix-cell-scope--na" : ""}">
                 <span class="matrix-cell-scope ${p.proOnly ? "matrix-cell-scope--na" : ""}">
                   <span class="matrix-cell-scope__mobile-label">Escenario 1 · PRE</span>
                   ${escapeHtml(p.preScope)}
@@ -471,11 +474,15 @@
     if (triggerEl) lastTriggerEl = triggerEl;
 
     const idx = POINT_ORDER.indexOf(pointId);
+    const scopeBadgeMap = {
+      exclusive: '<span class="nds-badge nds-badge--solid-orange">Exclusivo Escenario 2 (PRO)</span>',
+      expanded: '<span class="nds-badge nds-badge--solid-blue">Amplía en PRO</span>',
+      pending: '<span class="nds-badge nds-badge--warning">PRO por confirmar</span>',
+      common: '<span class="nds-badge nds-badge--info">Común a PRE y PRO</span>'
+    };
     const badges = [
       `<span class="nds-badge nds-badge--subtle">${escapeHtml(data.block)}</span>`,
-      data.proOnly
-        ? '<span class="nds-badge nds-badge--solid-orange">Exclusivo Escenario 2 (PRO)</span>'
-        : '<span class="nds-badge nds-badge--info">Escenario 1 y 2</span>',
+      scopeBadgeMap[data.proScopeType] || scopeBadgeMap.common,
       data.hasAssessment
         ? '<span class="nds-badge nds-badge--success">Detalle en Valoración</span>'
         : '<span class="nds-badge nds-badge--neutral">Alcance de escenarios</span>'
