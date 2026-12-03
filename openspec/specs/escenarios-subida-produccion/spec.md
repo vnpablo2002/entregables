@@ -34,5 +34,13 @@ The deliverable MUST open a floating detail card (accessible modal dialog) whene
 ### Requirement: Transversal context and progress summary
 The deliverable SHALL include a compact section summarizing the key milestones already achieved (Caikem adoption, Fallbacks, SharePoint feedback) and transversal considerations from the assessment (user segmentation, test repo cleanup).
 
+### Requirement: Downloadable A4 PDF
+El informe SHALL generar un PDF A4 vertical con el resumen de escenarios, los 17 puntos de los cinco bloques y el contexto transversal, independientemente de los filtros activos en pantalla.
+
+#### Scenario: PDF export
+- **WHEN** el usuario pulsa Exportar PDF
+- **THEN** se muestra un diálogo de generación y, cuando el archivo esté listo, una acción Descargar que guarda el PDF; si falla, se muestra el error sin ofrecer un archivo incompleto.
+- **AND** el PDF conserva texto legible, comparación PRE/PRO y preguntas abiertas sin cortes de contenido.
+
 ### Requirement: Hub and Nter Design System compliance
 The deliverable MUST live in `deliverables/2026-12-02-escenarios-subida-produccion/` with a valid `deliverable.json`, pass `check_brand.js` with zero errors, and be indexed in `index.html` via `npm run hub`.

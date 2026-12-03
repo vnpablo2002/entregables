@@ -37,7 +37,7 @@ Antes de escribir el HTML del entregable:
 ### 3. Cargar y aplicar la skill del estilo seleccionado
 1. Lee el `SKILL.md` indicado en `skillPath` del estilo seleccionado en `styles/registry.json` (por ejemplo, `skill://nter-design-system` → `.agents/skills/nter-design-system/SKILL.md`), su guía de tipos (`references/deliverable-types.md`) y su guía contextual de componentes (`references/patterns.md`). Verifica siempre los nombres exactos de variables CSS en su archivo de tokens (`--color-white`, `--color-black`, `--font-family-heading`).
 2. **Identifica el tipo de entregable** (`informe`, `video`, `presentacion`, `tabla` o `correo`) y enlaza siempre `../../assets/deliverable-kit.css` y `../../assets/deliverable-kit.js` junto con el estilo elegido para garantizar la orientación y exportación en 1 clic:
-   - `informe`: formato vertical visual estilo A4 + botón `data-dk-export-pdf` (`.pdf`).
+   - `informe`: formato vertical visual A4, con `data-dk-export-pdf` y `data-dk-pdf-renderer` para generar un PDF real. Mostrar estado de generación y ofrecer Descargar al terminar; verificar visualmente el archivo descargado y su contenido, no solo el botón.
    - `video`: formato horizontal 16:9 con reproducción en 1 clic, controles tipo editor (volumen, paso atrás/adelante, timeline, velocidad) + botón `data-dk-export-mp4` (`.mp4`).
    - `presentacion`: formato vertical a modo de slides (`.dk-slide`) + botón `data-dk-export-pptx` (`.pptx`).
    - `tabla`: formato tabular interactivo + botones `data-dk-export-sheets` / `data-dk-export-csv` (Google Sheets).

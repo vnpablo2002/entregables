@@ -4,10 +4,10 @@ Este documento define cómo adaptar el **Nter Design System** (colores, tipograf
 
 ---
 
-## 1. `informe` — Formato vertical estilo páginas A4 + PDF en 1 clic
-- **Orientación**: vertical (`max-width: 210mm` en páginas `.dk-a4-page` o layout vertical limpio preparado para `@page { size: A4 portrait; }`).
-- **Estilo NDS**: portada superior `#100D25` (`nds-magic-dark`) o cabecera limpia con borde azul `#217BEE`, bloques blancos con borde `gray-200`, tipografía Sora 300 en títulos y Instrument Sans en cuerpo, KPIs ligeros y tablas/matrices sin apilar badges (máx. 1 badge principal por fila).
-- **Exportación en 1 clic**: barra `.dk-toolbar` con botón `data-dk-export-pdf="<slug>.pdf"`. En `@media print`, `deliverable-kit.css` oculta automáticamente la barra superior, filtros interactivos, barra de progreso y footer de navegación, conservando colores exactos (`print-color-adjust: exact`) y evitando cortes dentro de tarjetas o filas.
+## 1. `informe` — Formato vertical estilo páginas A4 + PDF descargable
+- **Orientación**: vertical, con páginas A4 y márgenes, tipografía legible y saltos de página controlados.
+- **Estilo NDS**: conservar identidad, colores y jerarquía adaptados al documento impreso; evitar cortes de tablas, contenido y contrastes deficientes.
+- **Exportación**: `data-dk-export-pdf="<slug>.pdf"` abre un diálogo de generación; el botón Descargar aparece solo cuando se ha obtenido un PDF real. Configura `data-dk-pdf-renderer` con el nombre de una función global que devuelva un `Blob` `application/pdf`; usa las dependencias PDF locales y diseña la maquetación específica del informe. Los errores deben ser visibles. No presentar el diálogo de impresión como descarga automática; verificar el archivo descargado y sus páginas.
 - **Cuándo usarlo**: análisis ejecutivos, valoraciones técnicas, comparativas, memorias, propuestas formales.
 
 ## 2. `video` — Formato horizontal 16:9 + controles estilo editor + MP4 en 1 clic

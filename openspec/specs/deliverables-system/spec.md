@@ -30,7 +30,7 @@ The system MUST store every deliverable inside `deliverables/YYYY-MM-DD-<slug>/`
 
 ### Requirement: Canonical deliverable types and native exports
 The system MUST distinguish 5 canonical deliverable types (`informe`, `video`, `presentacion`, `tabla`, `correo`) in `deliverable.json` (`type`), in the Hub UI, and in every registered design system skill:
-- `informe`: formato vertical visual estilo páginas A4 con botón de exportación en 1 clic a `.pdf`.
+- `informe`: formato vertical visual estilo páginas A4; la exportación genera un PDF real, muestra el estado y habilita Descargar al terminar, o comunica un error si no se puede generar.
 - `video`: formato horizontal con reproducción en 1 clic, controles tipo editor (volumen, avance/retroceso por pasos/frames, timeline, velocidad) y exportación rápida a `.mp4`.
 - `presentacion`: formato vertical a modo de slides navegables con exportación en 1 clic a `.pptx`.
 - `tabla`: formato tabular interactivo (búsqueda/ordenación) exportable en 1 clic a Google Sheets (TSV al portapapeles + descarga CSV + apertura de `sheets.new`).

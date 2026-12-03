@@ -355,6 +355,8 @@
     }
   ];
 
+  window.DaTRixReportData = { points: POINTS, blocks: BLOCKS };
+
   const POINT_ORDER = Object.keys(POINTS);
   const matrixEl = document.getElementById("matrix-container");
   const dialogEl = document.getElementById("detail-dialog");

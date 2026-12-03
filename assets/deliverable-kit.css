@@ -80,6 +80,57 @@
   transform: translateY(0);
 }
 
+/* Diálogo modal de generación y descarga de PDF */
+.dk-pdf-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--dk-border, var(--color-gray-200));
+  background: var(--dk-surface, var(--color-white));
+  color: var(--dk-ink, var(--color-black));
+  box-shadow: var(--shadow-lg);
+}
+
+.dk-pdf-dialog::backdrop {
+  background: rgba(16, 13, 37, .55);
+}
+
+.dk-pdf-dialog h2 {
+  margin: 0 0 12px;
+}
+
+.dk-pdf-dialog__status {
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.dk-pdf-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dk-pdf-dialog__button {
+  padding: 10px 16px;
+  border: 1px solid var(--dk-ink, var(--color-black));
+  background: var(--dk-surface, var(--color-white));
+  color: var(--dk-ink, var(--color-black));
+  font: inherit;
+  cursor: pointer;
+}
+
+.dk-pdf-dialog__button--primary {
+  border-color: var(--dk-accent-hover);
+  background: var(--dk-accent-hover);
+  color: var(--color-white);
+}
+
+.dk-pdf-dialog__button:focus-visible {
+  outline: 3px solid var(--dk-accent, var(--color-blue-normal));
+  outline-offset: 3px;
+}
+
 /* ==========================================================================
    TIPO 1: INFORME (Vertical estilo páginas A4 + exportación PDF 1 clic)
    ========================================================================== */

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Deliverable Kit — Runtime interactivo y exportaciones en 1 clic
-   Sin dependencias externas. Soporta:
-   1. informe      -> Exportar a PDF (window.print con A4 portrait)
+   Soporta:
+   1. informe      -> Generar y descargar PDF
    2. video        -> Player horizontal estilo editor + exportar MP4
    3. presentacion -> Slides verticales + generación y descarga PPTX nativa
    4. tabla        -> Ordenación/búsqueda + exportar a Google Sheets (TSV/CSV)
@@ -28,13 +28,17 @@
 
   function downloadBlob(blob, filename) {
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    let a;
+    try {
+      a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+    } finally {
+      if (a) a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
   }
 
   function slugify(text) {
@@ -47,13 +51,92 @@
   }
 
   /* ---- 1. INFORME -> Exportar PDF ---- */
-  function exportPdf(filename) {
-    const prevTitle = document.title;
-    if (filename) document.title = filename.replace(/\.pdf$/i, "");
-    window.print();
-    setTimeout(() => {
-      document.title = prevTitle;
-    }, 300);
+  let activePdfDialog = null;
+
+  function exportPdf(filename, rendererName) {
+    if (activePdfDialog) {
+      if (activePdfDialog.open) activePdfDialog.querySelector("[data-pdf-close]").focus();
+      return;
+    }
+
+    const previousFocus = document.activeElement;
+    const dialog = document.createElement("dialog");
+    dialog.className = "dk-pdf-dialog";
+    dialog.setAttribute("aria-labelledby", "dk-pdf-title");
+    dialog.setAttribute("aria-describedby", "dk-pdf-status");
+    dialog.innerHTML = `
+      <h2 id="dk-pdf-title">Exportar PDF</h2>
+      <p id="dk-pdf-status" class="dk-pdf-dialog__status" role="status" aria-live="polite">Preparando la exportación…</p>
+      <div class="dk-pdf-dialog__actions">
+        <button type="button" class="dk-pdf-dialog__button dk-pdf-dialog__button--primary" data-pdf-download hidden>Descargar</button>
+        <button type="button" class="dk-pdf-dialog__button dk-pdf-dialog__button--primary" data-pdf-retry hidden>Reintentar</button>
+        <button type="button" class="dk-pdf-dialog__button" data-pdf-close>Cerrar</button>
+      </div>`;
+    const status = dialog.querySelector("[role=status]");
+    const download = dialog.querySelector("[data-pdf-download]");
+    const retry = dialog.querySelector("[data-pdf-retry]");
+    const close = dialog.querySelector("[data-pdf-close]");
+    let pdf = null;
+
+    async function generate() {
+      pdf = null;
+      download.hidden = true;
+      retry.hidden = true;
+      status.textContent = "Generando el PDF. Esto puede tardar unos instantes…";
+      close.focus();
+
+      // Permite pintar el diálogo antes de ejecutar un renderer síncrono.
+      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+      if (!dialog.open) return;
+
+      try {
+        if (!rendererName || typeof window[rendererName] !== "function") {
+          throw new Error("No está disponible el generador de PDF de este informe.");
+        }
+        const result = await window[rendererName]();
+        if (!dialog.open) return;
+        if (!(result instanceof Blob) || result.type.toLowerCase() !== "application/pdf" || result.size < 5) {
+          throw new Error("El generador no devolvió un PDF válido.");
+        }
+        const header = new Uint8Array(await result.slice(0, 5).arrayBuffer());
+        if (!dialog.open) return;
+        if (header[0] !== 0x25 || header[1] !== 0x50 || header[2] !== 0x44 || header[3] !== 0x46 || header[4] !== 0x2d) {
+          throw new Error("El generador no devolvió un PDF válido.");
+        }
+        pdf = result;
+        status.textContent = "El PDF está listo para descargar.";
+        download.hidden = false;
+        download.focus();
+      } catch (error) {
+        if (!dialog.open) return;
+        status.textContent = error instanceof Error && error.message
+          ? `No se pudo generar el PDF. ${error.message}`
+          : "No se pudo generar el PDF. Inténtalo de nuevo.";
+        retry.hidden = false;
+        retry.focus();
+      }
+    }
+
+    download.addEventListener("click", () => {
+      if (!pdf) return;
+      try {
+        downloadBlob(pdf, filename || `${slugify(document.title)}.pdf`);
+      } catch (error) {
+        status.textContent = "No se pudo iniciar la descarga. Inténtalo de nuevo.";
+      }
+    });
+    retry.addEventListener("click", generate);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      pdf = null;
+      activePdfDialog = null;
+      dialog.remove();
+      if (previousFocus && previousFocus.isConnected && typeof previousFocus.focus === "function") previousFocus.focus();
+    }, { once: true });
+    activePdfDialog = dialog;
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    generate();
   }
 
   /* ---- 2. VIDEO -> Controles tipo editor + exportar MP4 ---- */
@@ -659,7 +742,7 @@
   /* ---- Binding global de botones de exportación ---- */
   function initExports() {
     document.querySelectorAll("[data-dk-export-pdf]").forEach((btn) => {
-      btn.addEventListener("click", () => exportPdf(btn.dataset.dkExportPdf || `${slugify(document.title)}.pdf`));
+      btn.addEventListener("click", () => exportPdf(btn.dataset.dkExportPdf || `${slugify(document.title)}.pdf`, btn.dataset.dkPdfRenderer));
     });
 
     document.querySelectorAll("[data-dk-export-pptx]").forEach((btn) => {

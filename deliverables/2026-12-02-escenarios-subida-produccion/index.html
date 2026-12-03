@@ -15,8 +15,11 @@
   <link rel="stylesheet" href="css/styles.css">
   <script src="../../assets/styles/nter/nter-components.js" defer></script>
   <script src="../../assets/styles/nter/nter-motion.js" defer></script>
+  <script src="../../assets/vendor/pdf/jspdf.umd.min.js" defer></script>
+  <script src="../../assets/vendor/pdf/jspdf.plugin.autotable.min.js" defer></script>
   <script src="../../assets/deliverable-kit.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/pdf.js" defer></script>
 </head>
 <body>
   <div class="nds-scroll-progress" aria-hidden="true">
@@ -31,7 +34,7 @@
           <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
         </a>
         <div class="exec-topbar__actions">
-          <button type="button" class="nds-btn nds-btn--primary nds-btn--sm" data-dk-export-pdf="DaTRix-Escenarios-Subida-Produccion.pdf">
+          <button type="button" class="nds-btn nds-btn--primary nds-btn--sm" data-dk-export-pdf="DaTRix-Escenarios-Subida-Produccion.pdf" data-dk-pdf-renderer="createDaTRixPdf">
             Exportar PDF
           </button>
           <a class="exec-back nds-arrow-hover" href="../../index.html">
