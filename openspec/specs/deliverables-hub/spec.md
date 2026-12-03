@@ -2,13 +2,12 @@
 
 ## Purpose
 
-Proporcionar un índice HTML estático (`index.html`) estilado con `nter-design-system` para buscar, filtrar y abrir rápidamente todos los entregables del repositorio y consultar sus especificaciones en OpenSpec.
+Proporcionar un índice HTML estático (`index.html`) estilado con `nter-design-system` para buscar, filtrar y abrir rápidamente todos los entregables del repositorio y consultar los estilos disponibles, manteniendo OpenSpec y los enlaces al repositorio como infraestructura interna no expuesta en la UI.
 
 ## Requirements
 
 ### Requirement: Static Hub generation
-The system SHALL generate `index.html` via `npm run hub` (`scripts/build-hub.mjs`) reading `deliverables/*/deliverable.json`, `styles/registry.json` y `openspec/specs/*/spec.md`.
-
+The system SHALL generate `index.html` via `npm run hub` (`scripts/build-hub.mjs`) reading `deliverables/*/deliverable.json` y `styles/registry.json`. La memoria OpenSpec (`openspec/specs/*/spec.md`) se valida internamente mediante `npm run validate:data` (`deliverable.json` → `spec`), y el Hub SHALL NOT exponer enlaces a OpenSpec, contadores de specs ni enlaces al repositorio de GitHub en la interfaz visible.
 #### Scenario: Empty deliverables catalog
 - **WHEN** `deliverables/` no contiene ningún entregable
 - **THEN** `index.html` muestra el estado vacío informativo, el listado de estilos configurados y contadores en `0` sin errores en consola.

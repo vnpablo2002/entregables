@@ -85,7 +85,7 @@ Valores recomendados:
    node .agents/skills/nter-design-system/scripts/check_brand.js deliverables/YYYY-MM-DD-<slug>
    ```
    Corrige cualquier error hasta obtener `OK`.
-2. Sincroniza la spec en `openspec/specs/<slug>/spec.md` (o archiva el cambio de OpenSpec) **antes** de regenerar el Hub, para que el enlace `spec` de `deliverable.json` exista y el contador de specs del Hub quede sincronizado.
+2. Sincroniza la spec en `openspec/specs/<slug>/spec.md` (o archiva el cambio de OpenSpec) **antes** de validar, para que la ruta `spec` de `deliverable.json` exista y pase `npm run validate` (OpenSpec opera de forma interna; no añadas enlaces ni contadores de specs en la UI del Hub).
 3. Regenera el Hub HTML:
    ```bash
    npm run hub
