@@ -188,6 +188,7 @@ function renderHub() {
       </nav>
       <div class="nds-header__tools">
         <a class="nds-btn nds-btn--outline nds-btn--sm" href="https://github.com/vnpablo2002/entregables" target="_blank" rel="noopener">Repositorio</a>
+        <a class="nds-btn nds-btn--ghost nds-btn--sm" href="/__auth/logout" id="btn-logout" hidden>Cerrar sesión</a>
       </div>
     </div>
   </header>
@@ -376,6 +377,10 @@ function renderHub() {
         el.addEventListener("change", applyFilters);
       });
       if (clearBtn) clearBtn.addEventListener("click", clearAll);
+      const logoutBtn = document.getElementById("btn-logout");
+      if (logoutBtn && (location.protocol === "http:" || location.protocol === "https:")) {
+        logoutBtn.hidden = false;
+      }
       if (clearEmptyBtn) clearEmptyBtn.addEventListener("click", clearAll);
     })();
   </script>

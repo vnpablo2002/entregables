@@ -26,3 +26,17 @@ npm run validate        # Valida registry/deliverables, skills (quick_validate.p
 1. Pide el entregable indicando el estilo (ej.: *"Genera un informe HTML de métricas Q4 usando el estilo nter"*).
 2. Si no indicas estilo, `generador-entregables` te preguntará cuál de `styles/registry.json` aplicar.
 3. Para añadir otro estilo, pide crear una nueva skill de diseño con `skill-creator` y registrarla en `styles/registry.json`.
+
+## Acceso remoto protegido (Cloudflare Pages + repo privado)
+
+El archivo `functions/_middleware.js` protege **todas las rutas** (Hub, entregables HTML/JS/CSS y specs) en servidor con cookie `HttpOnly` firmada (HMAC-SHA256) y límite de intentos (5 intentos / 15 min por IP).
+
+1. En GitHub → `vnpablo2002/entregables` → **Settings → Danger Zone → Change repository visibility** → cambiar a **Private**.
+2. En [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git** → seleccionar el repo privado `vnpablo2002/entregables`:
+   - Branch: `main`
+   - Build command: *(vacío)*
+   - Build output directory: `.`
+3. En **Settings → Environment variables** (Production y Preview), añadir como **Secret**:
+   - `HUB_PASSWORD` = tu contraseña secreta elegida *(recomendable una clave larga)*
+   - `HUB_SESSION_SECRET` = cadena aleatoria larga (ej. 32+ caracteres)
+4. Guardar y redesplegar. La URL `https://<tu-proyecto>.pages.dev` pedirá contraseña antes de servir cualquier archivo.
