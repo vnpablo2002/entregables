@@ -24,6 +24,10 @@ The deliverable SHALL present both deployment scenarios for DaTRix side by side 
 - **WHEN** se compara Key Vault entre escenarios
 - **THEN** el Escenario 1 incluye Key Vault en PRE y el Escenario 2 lo requiere en PRE y PRO; se muestra como ampliación en PRO, sin pregunta pendiente de confirmación.
 
+#### Scenario: Identidades de DevOps y agentes
+- **WHEN** se consulta la infraestructura
+- **THEN** las identidades SPN de DevOps y agentes se presentan como un único punto, con su alcance en PRE y PRO y la decisión de gobierno por entorno pendiente.
+
 ### Requirement: Interactive floating detail card on item click
 The deliverable MUST open a floating detail card (accessible modal dialog) whenever the user clicks any point in either scenario.
 
@@ -39,7 +43,7 @@ The deliverable MUST open a floating detail card (accessible modal dialog) whene
 The deliverable SHALL include a compact section summarizing the key milestones already achieved (Caikem adoption, Fallbacks, SharePoint feedback) and transversal considerations from the assessment (user segmentation, test repo cleanup).
 
 ### Requirement: Downloadable A4 PDF
-El informe SHALL generar un PDF A4 vertical con el resumen de escenarios, los 17 puntos de los cinco bloques y el contexto transversal, independientemente de los filtros activos en pantalla.
+El informe SHALL generar un PDF A4 vertical con el resumen de escenarios, los 16 puntos de los cinco bloques y el contexto transversal, independientemente de los filtros activos en pantalla.
 
 #### Scenario: PDF export
 - **WHEN** el usuario pulsa Exportar PDF

@@ -55,37 +55,21 @@
       ],
       openQuestions: []
     },
-    "spn-devops": {
+    "identidades-spn": {
       block: "A. Infraestructura",
-      title: "Identidades de DevOps con SPN",
-      hasAssessment: true,
-      proScopeType: "common",
-      preScope: "Sustituir el PAT personal de Javier por un SPN para DevOps.",
-      proScope: "Sustituir el PAT personal de Javier por un SPN para DevOps.",
-      summary: "Eliminación del PAT personal en conexiones hacia Azure DevOps y aplicación de principio de mínimo privilegio.",
-      details: [
-        "Actualmente el PAT de Javier se usa en la conexión OpenAPI con la que los agentes lanzan pipelines de Azure DevOps (ADO).",
-        "De cara a producción es obligatorio sustituir el PAT por un Service Principal (SPN) dedicado y auditar qué permisos exactos tienen los agentes para evitar acciones indebidas, acceso a datos sensibles o modificaciones erróneas."
-      ],
-      highlights: [
-        "Mitiga la dependencia de credenciales personales y mejora la trazabilidad de auditoría.",
-        "Requisito mínimo de seguridad común a ambos escenarios."
-      ],
-      openQuestions: []
-    },
-    "spn-agentes": {
-      block: "A. Infraestructura",
-      title: "Identidades de Agentes con SPN",
+      title: "Identidades de DevOps y agentes con SPN",
       hasAssessment: true,
       proScopeType: "expanded",
-      preScope: "Sustituir el PAT de Javier por SPN de agentes → Añadir SPN PRE.",
-      proScope: "Sustituir el PAT de Javier por SPN de agentes → Añadir SPN PRE y añadir SPN PRO.",
-      summary: "Identidades dedicadas por entorno para la ejecución de los agentes de DaTRix y acceso controlado a Foundry y servicios.",
+      preScope: "Sustituir el PAT personal de Javier por SPN para DevOps y agentes, con SPN en PRE.",
+      proScope: "Sustituir el PAT personal de Javier por SPN para DevOps y agentes, con SPN en PRE y PRO.",
+      summary: "Sustitución de credenciales personales por identidades SPN para DevOps y los agentes de DaTRix, con permisos controlados por entorno.",
       details: [
-        "Hoy los agentes operan con el PAT de Javier. Para producción deben contar con identidades SPN dedicadas y permisos revisados para impedir accesos indebidos.",
+        "Actualmente el PAT de Javier se usa en la conexión OpenAPI con la que los agentes lanzan pipelines de Azure DevOps (ADO).",
+        "De cara a producción es obligatorio sustituir el PAT por un Service Principal (SPN) y auditar los permisos de los agentes para evitar acciones indebidas, acceso a datos sensibles o modificaciones erróneas.",
         "El SPN también interviene en la recuperación de conversaciones persistidas desde Foundry mediante el id de conversación."
       ],
       highlights: [
+        "Mitiga la dependencia de credenciales personales y mejora la trazabilidad de auditoría.",
         "Propuesta de resolución: 1 SPN por entorno (SPN PRE en Escenario 1; SPN PRE + SPN PRO en Escenario 2)."
       ],
       openQuestions: [
@@ -329,7 +313,7 @@
     {
       letter: "A",
       title: "Infraestructura",
-      ids: ["mcp-databricks", "lakebase", "key-vault", "spn-devops", "spn-agentes", "corp-pro-app", "foundry-pro"]
+      ids: ["mcp-databricks", "lakebase", "key-vault", "identidades-spn", "corp-pro-app", "foundry-pro"]
     },
     {
       letter: "B",

@@ -88,7 +88,7 @@
     table('ESCENARIO 1  |  DaTRix productivo en PRE', [
       ['Enfoque', 'Menor tiempo y coste. Prescinde de entorno PRO para disponer antes de la versión productiva. Cubre las funcionalidades solicitadas, seguridad con identidades dedicadas, protección de secciones críticas y evaluación de agentes.'],
       ['Entornos', 'DEV + PRE'],
-      ['Identidades', 'SPN DevOps + PRE'],
+      ['Identidades', 'SPN PRE (DevOps y agentes)'],
       ['Prioridad', 'Time-to-market']
     ]);
     ensureSpace(40);
