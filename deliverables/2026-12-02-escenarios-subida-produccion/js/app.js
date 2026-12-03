@@ -404,26 +404,23 @@
           .map((id) => {
             const p = POINTS[id];
             const isExclusive = p.proScopeType === "exclusive";
-            const badges = [];
+            const metaParts = [];
             if (isExclusive) {
-              badges.push('<span class="nds-badge nds-badge--solid-orange">Solo PRO</span>');
+              metaParts.push('<span class="nds-badge nds-badge--solid-orange">Solo PRO</span>');
             } else if (p.proScopeType === "expanded") {
-              badges.push('<span class="nds-badge nds-badge--solid-blue">Amplía en PRO</span>');
+              metaParts.push('<span class="nds-badge nds-badge--solid-blue">Amplía en PRO</span>');
             } else if (p.proScopeType === "pending") {
-              badges.push('<span class="nds-badge nds-badge--warning">PRO por confirmar</span>');
+              metaParts.push('<span class="nds-badge nds-badge--warning">PRO por confirmar</span>');
             }
             if (p.openQuestions.length > 0) {
-              badges.push('<span class="nds-badge nds-badge--warning">Pregunta abierta</span>');
-            }
-            if (p.hasAssessment) {
-              badges.push('<span class="nds-badge nds-badge--subtle">Con valoración</span>');
+              metaParts.push('<span class="matrix-question-dot">Pregunta abierta</span>');
             }
 
             return `<li class="matrix-row-item">
               <button type="button" class="matrix-row-btn ${isExclusive ? "matrix-row-btn--pro" : ""}" data-point-id="${escapeHtml(id)}">
                 <span class="matrix-cell-point">
                   <span class="matrix-cell-point__title">${escapeHtml(p.title)}</span>
-                  <span class="matrix-cell-point__badges">${badges.join("")}</span>
+                  ${metaParts.length ? `<span class="matrix-cell-point__meta">${metaParts.join("")}</span>` : ""}
                 </span>
                 <span class="matrix-cell-scope ${isExclusive ? "matrix-cell-scope--na" : ""}">
                   <span class="matrix-cell-scope__mobile-label">Escenario 1 · PRE</span>
@@ -449,13 +446,13 @@
             </div>
             <span class="matrix-block__count">${visibleIds.length} punto${visibleIds.length === 1 ? "" : "s"}</span>
           </header>
-          <div class="matrix-colhead" aria-hidden="true">
+          <div class="matrix-head-row" aria-hidden="true">
             <span>Punto / Alcance</span>
             <span>Escenario 1 · PRE</span>
             <span>Escenario 2 · PRO</span>
             <span></span>
           </div>
-          <ul class="matrix-rows">${rowsHtml}</ul>
+          <ul class="matrix-list">${rowsHtml}</ul>
         </section>`;
       })
       .filter(Boolean)
@@ -549,6 +546,9 @@
     const idx = POINT_ORDER.indexOf(currentPointId);
     const nextIdx = (idx + delta + POINT_ORDER.length) % POINT_ORDER.length;
     openDetail(POINT_ORDER[nextIdx]);
+    bodyEl.classList.remove("nds-swap-in");
+    void bodyEl.offsetWidth;
+    bodyEl.classList.add("nds-swap-in");
   }
 
   matrixEl.addEventListener("click", (e) => {

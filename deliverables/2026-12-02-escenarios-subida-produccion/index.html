@@ -10,51 +10,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Sora:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/styles/nter/nter-tokens.css">
   <link rel="stylesheet" href="../../assets/styles/nter/nter-components.css">
+  <link rel="stylesheet" href="../../assets/styles/nter/nter-motion.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="../../assets/styles/nter/nter-components.js" defer></script>
+  <script src="../../assets/styles/nter/nter-motion.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="exec-hero">
+  <div class="nds-scroll-progress" aria-hidden="true">
+    <div class="nds-scroll-progress__bar"></div>
+  </div>
+
+  <!-- Portada ejecutiva limpia: sin menú superior redundante -->
+  <header class="exec-hero nds-magic-dark" data-nds-spotlight>
     <div class="nds-container">
       <div class="exec-topbar">
-        <div class="exec-topbar__left">
-          <a class="exec-topbar__logo" href="../../index.html">
-            <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
-          </a>
-          <nav aria-label="Principal">
-            <ul class="exec-topbar__nav">
-              <li><a href="#resumen">Decisión PRE vs PRO</a></li>
-              <li><a href="#matriz">Matriz de alcance</a></li>
-              <li><a href="#contexto">Avances y transversales</a></li>
-            </ul>
-          </nav>
-        </div>
-        <a class="nds-btn nds-btn--inverse nds-btn--sm" href="../../index.html">Volver al Hub</a>
+        <a class="exec-topbar__logo" href="../../index.html">
+          <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
+        </a>
+        <a class="exec-back nds-arrow-hover" href="../../index.html">
+          <svg class="nds-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+          Volver al Hub
+        </a>
       </div>
 
-      <div class="exec-hero__body">
-        <div>
-          <span class="exec-hero__eyebrow">Propuesta ejecutiva de despliegue · DaTRix</span>
+      <div class="exec-hero__body" data-nds-reveal>
+        <div class="exec-hero__copy">
+          <span class="exec-hero__eyebrow">Propuesta de despliegue · DaTRix</span>
           <h1 class="exec-hero__title">Escenarios de Subida a Producción</h1>
-          <p class="exec-hero__lead">Comparativa estructurada entre desplegar DaTRix productivo en <strong>PRE</strong> o con segregación completa <strong>DEV / PRE / PRO</strong>. Pulsa cualquier fila de la matriz para abrir su ficha técnica flotante con la valoración, riesgos y preguntas abiertas.</p>
+          <p class="exec-hero__lead">Comparativa ejecutiva entre desplegar DaTRix productivo en <strong>PRE</strong> o con segregación completa <strong>DEV / PRE / PRO</strong>. Pulsa cualquier punto de la matriz para abrir su valoración técnica.</p>
         </div>
-        <div class="exec-hero__meta" aria-label="Resumen de alcance">
-          <div class="exec-meta-cell">
-            <span class="exec-meta-cell__label">Escenarios</span>
-            <span class="exec-meta-cell__value">PRE vs PRO</span>
+
+        <div class="exec-kpi-strip" aria-label="Resumen cuantitativo">
+          <div class="exec-kpi">
+            <span class="exec-kpi__num" data-nds-count="17">17</span>
+            <span class="exec-kpi__label">Puntos evaluados</span>
           </div>
-          <div class="exec-meta-cell">
-            <span class="exec-meta-cell__label">Puntos evaluados</span>
-            <span class="exec-meta-cell__value">17 fichas</span>
+          <div class="exec-kpi">
+            <span class="exec-kpi__num" data-nds-count="5" data-nds-prefix="+">+5</span>
+            <span class="exec-kpi__label">Diferenciales PRO</span>
           </div>
-          <div class="exec-meta-cell">
-            <span class="exec-meta-cell__label">Bloques</span>
-            <span class="exec-meta-cell__value">A – E</span>
-          </div>
-          <div class="exec-meta-cell">
-            <span class="exec-meta-cell__label">Diferencial PRO</span>
-            <span class="exec-meta-cell__value">5 ítems (+1 por confirmar)</span>
+          <div class="exec-kpi">
+            <span class="exec-kpi__num" data-nds-count="10">10</span>
+            <span class="exec-kpi__label">Preguntas abiertas</span>
           </div>
         </div>
       </div>
@@ -62,84 +60,59 @@
   </header>
 
   <main class="nds-container doc-main">
-    <section class="doc-section" id="resumen">
-      <div class="doc-section__header">
-        <div>
-          <span class="nds-eyebrow">Resumen de decisión</span>
-          <h2 class="doc-section__title">Dos caminos hacia DaTRix productivo</h2>
-        </div>
-      </div>
-
-      <div class="decision-grid">
-        <article class="decision-card decision-card--pre">
+    <!-- Decisión ejecutiva: dos caminos claros -->
+    <section class="doc-section" id="decision" data-nds-reveal>
+      <div class="decision-grid" data-nds-stagger>
+        <article class="decision-card nds-lift-card nds-lift-card--dark">
           <div class="decision-card__head">
-            <div class="decision-card__top">
-              <span class="nds-eyebrow">Escenario 1</span>
-              <span class="nds-badge nds-badge--subtle">Menor tiempo y coste</span>
-            </div>
-            <h3 class="decision-card__title">DaTRix productivo en PRE</h3>
-            <p class="decision-card__desc">Reduce tiempo y coste para tener la versión subida cuanto antes, prescindiendo de entorno PRO. Cubre funcionalidades solicitadas, seguridad mínima con identidades dedicadas, secciones críticas y evaluación de agentes.</p>
+            <span class="decision-card__kicker">Escenario 1</span>
+            <span class="nds-badge nds-badge--subtle">Menor tiempo y coste</span>
           </div>
-          <div class="decision-card__specs">
-            <div class="decision-spec">
-              <span class="decision-spec__k">Entornos</span>
-              <span class="decision-spec__v">DEV + PRE</span>
-            </div>
-            <div class="decision-spec">
-              <span class="decision-spec__k">Identidades</span>
-              <span class="decision-spec__v">SPN DevOps + PRE</span>
-            </div>
-            <div class="decision-spec">
-              <span class="decision-spec__k">Foco</span>
-              <span class="decision-spec__v">Time-to-market</span>
-            </div>
-          </div>
+          <h2 class="decision-card__title">DaTRix productivo en PRE</h2>
+          <p class="decision-card__desc">Prescinde de entorno PRO para disponer antes de la versión productiva. Cubre las funcionalidades solicitadas, seguridad con identidades dedicadas, protección de secciones críticas y evaluación de agentes.</p>
+          <dl class="decision-card__specs">
+            <div><dt>Entornos</dt><dd>DEV + PRE</dd></div>
+            <div><dt>Identidades</dt><dd>SPN DevOps + PRE</dd></div>
+            <div><dt>Prioridad</dt><dd>Time-to-market</dd></div>
+          </dl>
         </article>
 
-        <article class="decision-card decision-card--pro">
+        <article class="decision-card decision-card--pro nds-lift-card">
           <div class="decision-card__head">
-            <div class="decision-card__top">
-              <span class="nds-eyebrow">Escenario 2</span>
-              <span class="nds-badge nds-badge--solid-blue">Alta madurez</span>
-            </div>
-            <h3 class="decision-card__title">DaTRix productivo en PRO</h3>
-            <p class="decision-card__desc">Alcanza un alto grado de madurez asumiendo más tiempo y coste. Logra división completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase y App DaTRix en Corp-PRO.</p>
+            <span class="decision-card__kicker">Escenario 2</span>
+            <span class="nds-badge nds-badge--solid-blue">Alta madurez</span>
           </div>
-          <div class="decision-card__specs">
-            <div class="decision-spec">
-              <span class="decision-spec__k">Entornos</span>
-              <span class="decision-spec__v">DEV + PRE + PRO</span>
-            </div>
-            <div class="decision-spec">
-              <span class="decision-spec__k">Identidades</span>
-              <span class="decision-spec__v">SPN PRE + PRO + Corp</span>
-            </div>
-            <div class="decision-spec">
-              <span class="decision-spec__k">Foco</span>
-              <span class="decision-spec__v">Gobierno y aislamiento</span>
-            </div>
-          </div>
+          <h2 class="decision-card__title">DaTRix productivo en PRO</h2>
+          <p class="decision-card__desc">Asume más tiempo y coste para lograr segregación completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase, App Registry y aplicación en Corp-PRO.</p>
+          <dl class="decision-card__specs">
+            <div><dt>Entornos</dt><dd>DEV + PRE + PRO</dd></div>
+            <div><dt>Identidades</dt><dd>SPN PRE + PRO + Corp</dd></div>
+            <div><dt>Prioridad</dt><dd>Gobierno y aislamiento</dd></div>
+          </dl>
         </article>
       </div>
     </section>
 
-    <section class="doc-section" id="matriz">
+    <!-- Matriz comparativa limpia -->
+    <section class="doc-section" id="matriz" data-nds-reveal>
       <div class="doc-section__header">
         <div>
-          <span class="nds-eyebrow">Pulsa cualquier fila para abrir el detalle</span>
-          <h2 class="doc-section__title">Matriz comparativa por bloques</h2>
+          <span class="nds-eyebrow">Alcance punto a punto</span>
+          <h2 class="doc-section__title">Matriz comparativa</h2>
         </div>
+        <p class="doc-section__hint">Pulsa cualquier fila para ver la valoración técnica y preguntas abiertas</p>
       </div>
 
       <div class="explorer-bar" role="region" aria-label="Filtros de la matriz">
-        <div class="explorer-tabs" role="group" aria-label="Filtrar por bloque">
-          <button type="button" class="explorer-tab is-active" data-block="all" aria-pressed="true">Todos (A–E)</button>
-          <button type="button" class="explorer-tab" data-block="A" aria-pressed="false">A. Infraestructura</button>
-          <button type="button" class="explorer-tab" data-block="B" aria-pressed="false">B. Caso de Uso</button>
-          <button type="button" class="explorer-tab" data-block="C" aria-pressed="false">C. BI</button>
-          <button type="button" class="explorer-tab" data-block="D" aria-pressed="false">D. Comunes</button>
-          <button type="button" class="explorer-tab" data-block="E" aria-pressed="false">E. Nice-to-have</button>
+        <div class="nds-seg-tabs" data-nds-seg-tabs role="group" aria-label="Filtrar por bloque">
+          <button type="button" class="nds-seg-tabs__btn" data-block="all" aria-pressed="true">Todos</button>
+          <button type="button" class="nds-seg-tabs__btn" data-block="A" aria-pressed="false">A. Infraestructura</button>
+          <button type="button" class="nds-seg-tabs__btn" data-block="B" aria-pressed="false">B. Caso de Uso</button>
+          <button type="button" class="nds-seg-tabs__btn" data-block="C" aria-pressed="false">C. BI</button>
+          <button type="button" class="nds-seg-tabs__btn" data-block="D" aria-pressed="false">D. Comunes</button>
+          <button type="button" class="nds-seg-tabs__btn" data-block="E" aria-pressed="false">E. Nice-to-have</button>
         </div>
+
         <div class="explorer-filters">
           <label class="nds-checkbox">
             <input type="checkbox" id="filter-pro-diff">
@@ -157,81 +130,55 @@
       <div id="matrix-container"></div>
     </section>
 
-    <section class="doc-section" id="contexto">
+    <!-- Contexto transversal en acordeón limpio (reduce carga visual) -->
+    <section class="doc-section" id="contexto" data-nds-reveal>
       <div class="doc-section__header">
         <div>
           <span class="nds-eyebrow">Contexto de la valoración</span>
-          <h2 class="doc-section__title">Avances previos y decisiones transversales</h2>
+          <h2 class="doc-section__title">Avances logrados y notas transversales</h2>
         </div>
       </div>
 
-      <div class="context-grid">
-        <article class="nds-list-card nds-list-card--header-block">
-          <header class="nds-list-card__header">
-            <svg class="nds-icon nds-list-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
-            <h3>Avances clave ya logrados</h3>
-          </header>
-          <p class="nds-list-card__intro">Hitos que ya permiten plantear la salida a producción de DaTRix:</p>
+      <div class="context-grid" data-nds-stagger>
+        <div class="context-card nds-lift-card nds-lift-card--dark">
+          <span class="context-card__kicker">Base consolidada</span>
+          <h3 class="context-card__title">Avances ya conseguidos</h3>
           <ul class="nds-bullets">
-            <li>Adopción del entorno <strong>Caikem</strong> para desplegar los agentes y el MCP de Databricks.</li>
-            <li>Implementación de <strong>Fallbacks</strong> en DaTRix para deshacer pasos y cumplir objetivos de usabilidad.</li>
-            <li><strong>Retroalimentación de SharePoint</strong>: DaTRix genera ficheros con las evoluciones realizadas para mantener constancia en el contexto.</li>
+            <li><strong>Entorno Caikem:</strong> adopción para desplegar agentes y el MCP de Databricks.</li>
+            <li><strong>Fallbacks en DaTRix:</strong> mecanismos iniciales para deshacer pasos y proteger la usabilidad.</li>
+            <li><strong>Retroalimentación en SharePoint:</strong> ficheros de contexto generados en cada evolución.</li>
+            <li><strong>Consistencia del flujo:</strong> trazabilidad y reducción de inconsistencias entre fases.</li>
           </ul>
-        </article>
+        </div>
 
-        <article class="nds-list-card nds-list-card--header-block">
-          <header class="nds-list-card__header">
-            <svg class="nds-icon nds-list-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
-            <h3>Aspectos transversales a cerrar</h3>
-          </header>
-          <p class="nds-list-card__intro">Puntos recogidos en la valoración fuera de un único bloque técnico:</p>
+        <div class="context-card nds-lift-card nds-lift-card--orange">
+          <span class="context-card__kicker">Decisiones transversales</span>
+          <h3 class="context-card__title">Consideraciones previas a salida</h3>
           <ul class="nds-bullets">
-            <li><strong>Segmentación de usuarios:</strong> definir si todos los usuarios podrán ver todos los casos de uso o si habrá permisos por ámbito.</li>
-            <li><strong>Limpieza de repositorios:</strong> depurar los múltiples repositorios de prueba existentes antes de la subida productiva.</li>
-            <li><strong>Auditoría de permisos:</strong> revisar el alcance de acciones de los agentes para prevenir accesos a datos sensibles o modificaciones indebidas.</li>
+            <li><strong>Limpieza de repositorios:</strong> depurar repos de prueba antes de producción.</li>
+            <li><strong>Visibilidad entre usuarios:</strong> acordar si todos los usuarios ven todos los casos de uso o se segmentan.</li>
+            <li><strong>Pruebas con usuarios reales:</strong> validar calidad de especificaciones y pendientes con usuarios funcionales.</li>
+            <li><strong>Gobierno de Key Vault en PRO:</strong> confirmar si Escenario 2 incluye Key Vault dedicado en PRO además de PRE.</li>
           </ul>
-        </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="nds-footer">
-    <div class="nds-container">
-      <div class="nds-footer__grid">
-        <div>
-          <a class="nds-logo nds-logo--large" href="../../index.html">
-            <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
-          </a>
-          <p>Entregable interactivo de escenarios de subida a producción de DaTRix.</p>
-        </div>
-        <div>
-          <h4>Secciones</h4>
-          <ul class="nds-footer__list">
-            <li><a href="#resumen">Decisión PRE vs PRO</a></li>
-            <li><a href="#matriz">Matriz de alcance</a></li>
-            <li><a href="#contexto">Avances y transversales</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Navegación</h4>
-          <ul class="nds-footer__list">
-            <li><a href="../../index.html">Hub de Entregables</a></li>
-            <li><a href="../../openspec/specs/escenarios-subida-produccion/spec.md" target="_blank" rel="noopener">Spec OpenSpec</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="nds-footer__bottom nds-footer__bottom-row">
-        <span>DaTRix · Propuesta de subida a producción</span>
-        <span>Estilo aplicado: Nter Design System</span>
-      </div>
+  <footer class="doc-footer">
+    <div class="nds-container doc-footer__inner">
+      <a class="nds-logo" href="../../index.html">
+        <img src="../../assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
+      </a>
+      <a class="doc-footer__link" href="../../index.html">Volver al Hub de Entregables</a>
     </div>
   </footer>
 
   <!-- Tarjeta flotante de detalle -->
-  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+  <dialog class="detail-dialog nds-magic-dialog" id="detail-dialog" aria-labelledby="detail-title">
     <article class="detail-card" id="detail-card">
       <header class="detail-card__header">
-        <div class="detail-card__head-info">
+        <div class="detail-card__header-main">
           <div class="detail-card__badges" id="detail-badges"></div>
           <h3 class="detail-card__title" id="detail-title"></h3>
         </div>

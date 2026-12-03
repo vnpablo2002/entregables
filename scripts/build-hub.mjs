@@ -5,7 +5,6 @@ import path from "node:path";
 const ROOT = process.cwd();
 const REGISTRY_PATH = path.join(ROOT, "styles", "registry.json");
 const DELIVERABLES_DIR = path.join(ROOT, "deliverables");
-const SPECS_DIR = path.join(ROOT, "openspec", "specs");
 const OUTPUT_HTML = path.join(ROOT, "index.html");
 
 function readJson(filePath) {
@@ -43,19 +42,11 @@ function loadDeliverables() {
       status: data.status || "borrador",
       tags: Array.isArray(data.tags) ? data.tags : [],
       href: `deliverables/${entry.name}/${entryFile}`,
-      spec: data.spec || "",
       author: data.author || ""
     });
   }
 
   return items.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
-}
-
-function countSpecs() {
-  if (!fs.existsSync(SPECS_DIR)) return 0;
-  return fs
-    .readdirSync(SPECS_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && fs.existsSync(path.join(SPECS_DIR, d.name, "spec.md"))).length;
 }
 
 function statusBadgeClass(status) {
@@ -84,9 +75,9 @@ function statusLabel(status) {
 function renderHub() {
   const registry = readJson(REGISTRY_PATH);
   const styles = registry.styles || [];
+  const activeStylesCount = styles.filter((s) => s.status === "active").length;
   const styleMap = Object.fromEntries(styles.map((s) => [s.id, s]));
   const deliverables = loadDeliverables();
-  const specsCount = countSpecs();
 
   const types = [...new Set(deliverables.map((d) => d.type))].sort();
   const statuses = [...new Set(deliverables.map((d) => d.status))].sort();
@@ -94,43 +85,34 @@ function renderHub() {
 
   const cardsHtml =
     deliverables.length === 0
-      ? `<div class="hub-empty" id="hub-empty-initial">
+      ? `<div class="hub-empty" id="hub-empty-initial" data-nds-reveal>
           <p class="nds-eyebrow">Catálogo listo</p>
-          <h3 class="hub-empty__title">Todavía no hay entregables generados</h3>
-          <p class="hub-empty__text">Pide un entregable indicando el estilo que quieres aplicar (por ejemplo: «crea un informe HTML de métricas Q4 con estilo nter»). La skill <strong>generador-entregables</strong> creará la spec en OpenSpec, generará el entregable en <code>deliverables/</code> y actualizará este Hub automáticamente.</p>
+          <h3 class="hub-empty__title">Todavía no hay entregables publicados</h3>
+          <p class="hub-empty__text">Cuando generes un entregable nuevo aparecerá aquí automáticamente, organizado y listo para abrir o filtrar por estilo, formato o estado.</p>
         </div>`
-      : `<div class="nds-card-grid" id="deliverables-grid">
+      : `<div class="hub-grid" id="deliverables-grid" data-nds-stagger>
           ${deliverables
             .map((item) => {
               const styleObj = styleMap[item.style];
               const styleName = styleObj ? styleObj.name : item.style;
-              const tagsHtml = item.tags
-                .map((t) => `<span class="nds-badge nds-badge--neutral">${escapeHtml(t)}</span>`)
-                .join("");
-              const specHtml = item.spec
-                ? `<a class="hub-spec-link" href="${escapeHtml(item.spec)}" target="_blank" rel="noopener">Ver spec</a>`
-                : "";
+              const tagsLine = item.tags.slice(0, 4).join(" · ");
               const searchBlob = [item.title, item.summary, item.style, styleName, item.type, item.status, ...item.tags]
                 .join(" ")
                 .toLowerCase();
 
-              return `<article class="nds-card" data-card="true" data-style="${escapeHtml(item.style)}" data-type="${escapeHtml(item.type)}" data-status="${escapeHtml(item.status)}" data-search="${escapeHtml(searchBlob)}">
-                <div class="nds-card__body">
-                  <div class="hub-card__badges">
-                    <span class="nds-badge nds-badge--subtle">${escapeHtml(styleName)}</span>
-                    <span class="nds-badge ${statusBadgeClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span>
-                    <span class="nds-badge nds-badge--neutral">${escapeHtml(item.type)}</span>
-                  </div>
-                  <p class="nds-card__meta">${escapeHtml(item.date || "Sin fecha")}${item.author ? ` · ${escapeHtml(item.author)}` : ""}</p>
-                  <h3 class="nds-card__title">${escapeHtml(item.title)}</h3>
-                  <p class="nds-card__text">${escapeHtml(item.summary)}</p>
-                  ${tagsHtml ? `<div class="hub-card__tags">${tagsHtml}</div>` : ""}
-                  <div class="nds-card__footer hub-card__actions">
-                    <a class="nds-btn nds-btn--ghost-blue" href="${escapeHtml(item.href)}">Abrir entregable
-                      <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-                    </a>
-                    ${specHtml}
-                  </div>
+              return `<article class="hub-card nds-lift-card" data-card="true" data-style="${escapeHtml(item.style)}" data-type="${escapeHtml(item.type)}" data-status="${escapeHtml(item.status)}" data-search="${escapeHtml(searchBlob)}">
+                <div class="hub-card__top">
+                  <span class="nds-badge nds-badge--subtle">${escapeHtml(styleName)}</span>
+                  <span class="nds-badge ${statusBadgeClass(item.status)}">${escapeHtml(statusLabel(item.status))}</span>
+                </div>
+                <p class="hub-card__meta">${escapeHtml(item.date || "Sin fecha")} · ${escapeHtml(item.type)}</p>
+                <h3 class="hub-card__title">${escapeHtml(item.title)}</h3>
+                <p class="hub-card__summary">${escapeHtml(item.summary)}</p>
+                ${tagsLine ? `<p class="hub-card__tags">${escapeHtml(tagsLine)}</p>` : ""}
+                <div class="hub-card__footer">
+                  <a class="nds-btn nds-btn--ghost-blue nds-arrow-hover hub-card__cta" href="${escapeHtml(item.href)}">Abrir entregable
+                    <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                  </a>
                 </div>
               </article>`;
             })
@@ -138,22 +120,22 @@ function renderHub() {
         </div>
         <div class="hub-empty" id="hub-empty-filtered" hidden>
           <p class="nds-eyebrow">Sin resultados</p>
-          <h3 class="hub-empty__title">Ningún entregable coincide con los filtros actuales</h3>
-          <p class="hub-empty__text">Prueba a limpiar la búsqueda o cambiar el estilo, tipo o estado seleccionados.</p>
+          <h3 class="hub-empty__title">Ningún entregable coincide con los filtros</h3>
+          <p class="hub-empty__text">Prueba con otra búsqueda o limpia los filtros activos.</p>
           <button type="button" class="nds-btn nds-btn--outline nds-btn--sm" id="btn-clear-empty">Limpiar filtros</button>
         </div>`;
 
   const stylesCardsHtml = styles
     .map((s) => {
       const isDefault = s.id === registry.defaultStyle;
-      return `<article class="hub-style-card">
+      return `<article class="hub-style-card nds-lift-card ${isDefault ? "nds-lift-card--orange" : ""}">
         <div class="hub-style-card__top">
-          <span class="nds-badge ${isDefault ? "nds-badge--solid-blue" : "nds-badge--subtle"}">${escapeHtml(s.id)}</span>
+          <span class="hub-style-card__id">${escapeHtml(s.id)}</span>
           ${isDefault ? `<span class="nds-badge nds-badge--solid-orange">Por defecto</span>` : `<span class="nds-badge nds-badge--neutral">${escapeHtml(s.status)}</span>`}
         </div>
         <h3 class="hub-style-card__title">${escapeHtml(s.name)}</h3>
         <p class="hub-style-card__desc">${escapeHtml(s.description)}</p>
-        <p class="hub-style-card__meta">Skill: <code>${escapeHtml(s.skill)}</code> · Formatos: ${escapeHtml((s.formats || []).join(", "))}</p>
+        <p class="hub-style-card__meta">Formatos: ${escapeHtml((s.formats || []).join(", "))}</p>
       </article>`;
     })
     .join("\n");
@@ -163,84 +145,75 @@ function renderHub() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hub de Entregables · Nter Design System</title>
+  <title>Hub de Entregables · Nter</title>
   <link rel="icon" type="image/svg+xml" href="assets/styles/nter/logos/nter-symbol.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Sora:wght@300;400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles/nter/nter-tokens.css">
   <link rel="stylesheet" href="assets/styles/nter/nter-components.css">
+  <link rel="stylesheet" href="assets/styles/nter/nter-motion.css">
   <link rel="stylesheet" href="assets/hub.css">
   <script src="assets/styles/nter/nter-components.js" defer></script>
+  <script src="assets/styles/nter/nter-motion.js" defer></script>
 </head>
 <body>
-  <header class="nds-header">
-    <div class="nds-container nds-header__bar">
+  <div class="nds-scroll-progress" aria-hidden="true">
+    <div class="nds-scroll-progress__bar"></div>
+  </div>
+
+  <header class="hub-header">
+    <div class="nds-container hub-header__bar">
       <a class="nds-logo" href="index.html">
         <img src="assets/styles/nter/logos/nter-color-on-light.svg" alt="Nter">
       </a>
-      <nav aria-label="Principal">
-        <ul class="nds-header__nav">
-          <li><a class="nds-header__link" href="#entregables">Entregables</a></li>
-          <li><a class="nds-header__link" href="#estilos">Estilos</a></li>
-          <li><a class="nds-header__link" href="openspec/specs/deliverables-system/spec.md" target="_blank" rel="noopener">OpenSpec</a></li>
+      <nav aria-label="Navegación">
+        <ul class="hub-header__nav">
+          <li><a class="hub-header__link" href="#entregables">Entregables</a></li>
+          <li><a class="hub-header__link" href="#estilos">Estilos</a></li>
         </ul>
       </nav>
-      <div class="nds-header__tools">
-        <a class="nds-btn nds-btn--outline nds-btn--sm" href="https://github.com/vnpablo2002/entregables" target="_blank" rel="noopener">Repositorio</a>
+      <div class="hub-header__tools">
         <a class="nds-btn nds-btn--ghost nds-btn--sm" href="/__auth/logout" id="btn-logout" hidden>Cerrar sesión</a>
       </div>
     </div>
   </header>
 
+  <section class="hub-hero nds-magic-dark" data-nds-spotlight>
+    <div class="nds-container hub-hero__inner">
+      <div class="hub-hero__copy" data-nds-reveal>
+        <span class="hub-hero__eyebrow">Espacio de trabajo</span>
+        <h1 class="hub-hero__title">Hub de Entregables</h1>
+        <p class="hub-hero__subtitle">Accede rápidamente a todos tus entregables, filtra por estilo o estado y consulta los sistemas de diseño disponibles.</p>
+      </div>
+      <div class="hub-hero__metrics" data-nds-stagger>
+        <div class="hub-metric">
+          <span class="hub-metric__value" data-nds-count="${deliverables.length}">${deliverables.length}</span>
+          <span class="hub-metric__label">Entregables</span>
+        </div>
+        <div class="hub-metric">
+          <span class="hub-metric__value" data-nds-count="${activeStylesCount}">${activeStylesCount}</span>
+          <span class="hub-metric__label">Estilos activos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main class="nds-container hub-main">
-    <section class="nds-heading nds-heading--split">
-      <div class="nds-heading__group">
-        <span class="nds-eyebrow">Biblioteca specs-driven</span>
-        <h1 class="nds-heading__title">Hub de Entregables</h1>
-      </div>
-      <div class="nds-heading__group">
-        <p class="nds-heading__text">Acceso centralizado a todos los entregables generados en este repositorio, filtrables por estilo visual, formato y estado, con trazabilidad completa en OpenSpec.</p>
-        <div class="nds-heading__actions">
-          <a class="nds-btn nds-btn--primary" href="#entregables">Explorar entregables
-            <svg class="nds-icon nds-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="nds-btn nds-btn--outline" href="#estilos">Ver estilos</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub-section" aria-label="Resumen">
-      <div class="nds-facts">
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">${deliverables.length}</span>
-          <span class="nds-fact__label">Entregables publicados</span>
-        </div>
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">${styles.filter((s) => s.status === "active").length}</span>
-          <span class="nds-fact__label">Estilos activos en catálogo</span>
-        </div>
-        <div class="nds-fact nds-fact--metric">
-          <span class="nds-fact__number">${specsCount}</span>
-          <span class="nds-fact__label">Especificaciones en OpenSpec</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="hub-section" id="entregables">
+    <section class="hub-section" id="entregables" data-nds-reveal>
       <div class="hub-section__header">
         <div>
           <span class="nds-eyebrow">Catálogo</span>
-          <h2 class="nds-heading__title">Entregables</h2>
+          <h2 class="hub-section__title">Entregables</h2>
         </div>
-        <p class="hub-count" id="hub-count">Mostrando ${deliverables.length} de ${deliverables.length} entregables</p>
+        <p class="hub-count" id="hub-count">Mostrando ${deliverables.length} de ${deliverables.length}</p>
       </div>
 
       <div class="hub-controls" role="search" aria-label="Filtrar entregables">
         <div class="nds-field">
           <div class="nds-field__box">
             <label class="nds-field__label" for="filter-search">Buscar</label>
-            <input class="nds-field__input" id="filter-search" type="search" placeholder="Título, resumen, tag o estilo…">
+            <input class="nds-field__input" id="filter-search" type="search" placeholder="Título, resumen, etiqueta o estilo…">
           </div>
         </div>
         <div class="nds-field">
@@ -273,56 +246,31 @@ function renderHub() {
             <svg class="nds-icon nds-field__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
         </div>
-      </div>
-
-      <div class="hub-controls__reset">
-        <button type="button" class="nds-btn nds-btn--ghost nds-btn--sm" id="btn-clear-filters">Limpiar filtros</button>
+        <button type="button" class="nds-btn nds-btn--ghost nds-btn--sm hub-controls__clear" id="btn-clear-filters" hidden>Limpiar</button>
       </div>
 
       ${cardsHtml}
     </section>
 
-    <section class="hub-section" id="estilos">
+    <section class="hub-section" id="estilos" data-nds-reveal>
       <div class="hub-section__header">
         <div>
           <span class="nds-eyebrow">Design systems configurados</span>
-          <h2 class="nds-heading__title">Estilos disponibles</h2>
+          <h2 class="hub-section__title">Estilos disponibles</h2>
         </div>
       </div>
-      <div class="hub-styles-grid">
+      <div class="hub-styles-grid" data-nds-stagger>
         ${stylesCardsHtml}
       </div>
     </section>
   </main>
 
-  <footer class="nds-footer">
-    <div class="nds-container">
-      <div class="nds-footer__grid">
-        <div>
-          <a class="nds-logo nds-logo--large" href="index.html">
-            <img src="assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
-          </a>
-          <p>Repositorio multi-estilo de entregables con memoria OpenSpec.</p>
-        </div>
-        <div>
-          <h4>Navegación</h4>
-          <ul class="nds-footer__list">
-            <li><a href="#entregables">Entregables</a></li>
-            <li><a href="#estilos">Estilos disponibles</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Sistema</h4>
-          <ul class="nds-footer__list">
-            <li><a href="styles/registry.json" target="_blank" rel="noopener">styles/registry.json</a></li>
-            <li><a href="openspec/specs/deliverables-system/spec.md" target="_blank" rel="noopener">OpenSpec</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="nds-footer__bottom nds-footer__bottom-row">
-        <span>Actualizado el ${builtAt}</span>
-        <span>Hub construido con Nter Design System</span>
-      </div>
+  <footer class="hub-footer">
+    <div class="nds-container hub-footer__inner">
+      <a class="nds-logo" href="index.html">
+        <img src="assets/styles/nter/logos/nter-color-on-dark.svg" alt="Nter">
+      </a>
+      <span class="hub-footer__meta">Actualizado el ${builtAt}</span>
     </div>
   </footer>
 
@@ -343,6 +291,7 @@ function renderHub() {
         const style = styleEl?.value || "";
         const type = typeEl?.value || "";
         const status = statusEl?.value || "";
+        const hasFilter = Boolean(q || style || type || status);
         let visible = 0;
 
         for (const card of cards) {
@@ -355,8 +304,9 @@ function renderHub() {
           if (show) visible += 1;
         }
 
+        if (clearBtn) clearBtn.hidden = !hasFilter;
         if (countEl) {
-          countEl.textContent = \`Mostrando \${visible} de \${cards.length} entregables\`;
+          countEl.textContent = \`Mostrando \${visible} de \${cards.length}\`;
         }
         if (emptyFiltered) {
           emptyFiltered.hidden = !(cards.length > 0 && visible === 0);
@@ -377,11 +327,12 @@ function renderHub() {
         el.addEventListener("change", applyFilters);
       });
       if (clearBtn) clearBtn.addEventListener("click", clearAll);
+      if (clearEmptyBtn) clearEmptyBtn.addEventListener("click", clearAll);
+
       const logoutBtn = document.getElementById("btn-logout");
       if (logoutBtn && (location.protocol === "http:" || location.protocol === "https:")) {
         logoutBtn.hidden = false;
       }
-      if (clearEmptyBtn) clearEmptyBtn.addEventListener("click", clearAll);
     })();
   </script>
 </body>
@@ -389,7 +340,7 @@ function renderHub() {
 `;
 
   fs.writeFileSync(OUTPUT_HTML, html, "utf8");
-  console.log(`Hub generado en index.html (${deliverables.length} entregables, ${styles.length} estilos, ${specsCount} specs).`);
+  console.log(`Hub generado en index.html (${deliverables.length} entregables, ${styles.length} estilos).`);
 }
 
 renderHub();

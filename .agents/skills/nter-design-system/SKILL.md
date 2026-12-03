@@ -1,8 +1,8 @@
 ---
 name: nter-design-system
-description: 'Nter Design System — identidad visual oficial de Nter (NWorld, Nfq, Nforce): logos SVG/PNG, paleta Light/Normal/Dark con hover/active, tipografía Sora + Instrument Sans, geometría de ángulo recto (radius 0), 20 componentes CSS/JS (clases nds-) y validador check_brand.js. Úsalo como estilo seleccionado desde generador-entregables o cuando el usuario pida explícitamente el estilo Nter, "corporativo", "de la empresa", o el archivo ya use tokens nter-tokens.css / nds-. NO lo apliques si el usuario eligió otro estilo del registro styles/registry.json.'
+description: 'Nter Design System — sistema de diseño flexible y vivo de Nter (NWorld, Nfq, Nforce): identidad visual (paleta Light/Normal/Dark, Sora + Instrument Sans, geometría ortogonal), selector contextual de componentes para cualquier tipo de entregable (comparativas, dashboards, informes, presentaciones, hubs), capa de movimiento e interacciones (nter-motion.css/js) y validador check_brand.js. Úsalo como estilo seleccionado desde generador-entregables o cuando el usuario pida el estilo Nter o corporativo. NO lo apliques si el usuario eligió otro estilo en styles/registry.json.'
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
   category: "design-system"
   author: "David Torres Lopez"
   style_id: "nter"
@@ -91,12 +91,19 @@ El skill aplica la guía tal cual por defecto. **No actives el modo AA por tu cu
 
 \* Valores derivados: la guía no fija H4 ni body-lg. Pesos disponibles: 300, 400, 500 y 700. Respaldo: Inter y después `system-ui`. El enlace de Google Fonts está en `references/frameworks.md`. Un mismo tamaño puede jugar con el peso (light/regular/bold) para dar énfasis sin agrandar el contenedor.
 
-## Espaciado, geometría y movimiento
+## Espaciado, geometría, movimiento y «magia»
 
 - Espaciado: `xs 4` · `sm 8` · `md 12` · `lg 16` · `xl 24` · `xxl 32` · `huge 48` px (`--spacing-*`). Gaps internos de 8–12px, padding de tarjetas de 24–32px, celdas de tabla `16px 24px` y badges `4px 8px`.
 - Radios: `--radius-none: 0` (todo), `--radius-circle: 50%` (solo radio y thumb del toggle), `--radius-pill: 99px` (solo track del toggle).
-- Transición estándar: `--transition-smooth: all 0.2s ease-in-out`. Paneles: `max-height`/`grid-template-rows` 0,3 s. La flecha de los CTA se desplaza `translateX(4px)` en hover y los chevrons rotan 180° al abrir.
-- Responsive: punto de corte en 768px. En móvil, el flex pasa a columna, los grids a una columna, los tabs y migas largas hacen scroll horizontal y los paddings bajan de 24px a 16px.
+- **Movimiento con carácter (capa `nter-motion.css` + `nter-motion.js`)**: más allá del `--transition-smooth` básico, el sistema incluye primitivas vivas que respetan la precisión ortogonal y `prefers-reduced-motion`:
+  - `nds-scroll-progress`: barra hairline superior con gradiente de marca.
+  - `nds-magic-dark` + `data-nds-spotlight`: retícula arquitectónica y luz direccional `#217BEE` que sigue al cursor sobre portadas `#100D25`.
+  - `data-nds-reveal` / `data-nds-stagger`: entradas arquitectónicas en cascada al hacer scroll.
+  - `nds-lift-card`: elevación suave + línea de acento superior que se dibuja en hover/focus.
+  - `nds-seg-tabs` (`data-nds-seg-tabs`): pestañas segmentadas con indicador deslizante continuo.
+  - `data-nds-count`: contadores numéricos animados con easing cúbico.
+  - `nds-magic-dialog` + `nds-swap-in`: `<dialog>` con backdrop desenfocado, entrada fluida y transición al cambiar de ficha.
+- Responsive: punto de corte en 768px. En móvil, el flex pasa a columna, los grids a una columna, los tabs largos hacen scroll o wrap limpio y los paddings bajan de 24px a 16px.
 - Iconos: lineales de trazo fino, con terminaciones y uniones rectas (`stroke-linecap: square; stroke-linejoin: miter`). Viñetas: cuadrado `■` o guion `-`/`—`, nunca círculos.
 
 ## Logo
@@ -113,22 +120,26 @@ Los logos oficiales de **Nter** están en `assets/logos/`. Cópialos al proyecto
 
 Tamaños de la guía: **Small** (favicons, iconografía, firmas) · **Medium** (uso estándar en interfaces y documentos; altura de 32px en el header) · **Large** (pantallas, presentaciones, cabeceras; 48px o más). Recomendaciones derivadas, no recogidas en la guía: el claim mide ~10 % de la altura del logo, así que por debajo de 80px es ilegible: usa la versión sin claim (también en footers); deja alrededor un espacio libre de al menos la altura de la "n"; mantén siempre la proporción (`height` fijo y `width: auto`). Para NWorld, Nfq y Nforce no hay archivos en el skill: pídelos y, mientras tanto, usa el hueco `<span class="nds-logo-placeholder">Logo Nfq</span>` (nunca un `<img>` roto) y avisa de que faltan.
 
-## Componentes
+## Componentes y selección contextual (guía flexible)
 
-La guía define 20 componentes. Todos están implementados en `assets/nter-components.css` (clases `nds-*`) y su comportamiento en `assets/nter-components.js`. **Antes de maquetar cualquiera, lee su sección en `references/components.md`**: contiene el marcado semántico exacto, los estados y las variantes.
+El sistema no es una plantilla fija: es una **caja de piezas con criterio de uso**. Antes de maquetar un entregable:
+1. **Abre `references/patterns.md`** para elegir la arquitectura adecuada al tipo de entregable (comparativa ejecutiva, dashboard, informe largo, presentación, hub), el componente correcto para cada necesidad de información y las reglas anti-sobrecarga (máx. 1 badge por fila, sin menús superiores inútiles, detalles profundos en modal/drawer).
+2. **Abre `references/components.md`** cuando vayas a implementar uno de los 20 componentes base (`nds-*`) para usar su marcado semántico exacto.
 
-Botones (primario oscuro, outline, ghost, blue/red/orange, danger) · Header con mega menú de 3 columnas · Heading (herramientas / dividido / simple) · Text link · Acordeón exclusivo · Paginación · Key facts (métrica / narrativa / multimedia) · Tabla (cebra, checks naranja) · Input (label interno, 5 estados) · Toggle · Checkbox · Radio · Tabs con color temático · Badge (sólida / sutil / removible / semántica) · Filter tags · Filter bar · Breadcrumbs · Slider dots · Bullet card de texto · Bullet card de texto e imagen · Bloques de blog (índice, compartir, destacado, lista). Derivados de las reglas: tarjeta de contenido para listados (`nds-card`), desplegable de filtros (`nds-dropdown`), alertas, footer con rejilla y huecos de imagen y logo.
+Componentes base en `assets/nter-components.css` + `assets/nter-components.js`: botones · header · heading · text link · acordeón exclusivo · paginación · key facts · tabla · input · toggle · checkbox · radio · tabs · badge · filter tags · filter bar · breadcrumbs · slider dots · bullet cards · bloques de contenido · tarjetas (`nds-card`) · alertas · footer.
 
-Si necesitas algo que la guía no cubre (modal, toast, stepper…), compónlo con las mismas reglas: radio 0, borde `gray-200` o sombra `--shadow-md`, Light para el fondo de estado y Normal para el acento, micro bold uppercase para etiquetas, y transición de 0,2 s.
+Primitivas interactivas y de composición en `assets/nter-motion.css` + `assets/nter-motion.js`: `nds-scroll-progress` · `nds-magic-dark` · `nds-lift-card` · `nds-seg-tabs` · `nds-magic-dialog` · `data-nds-reveal` · `data-nds-stagger` · `data-nds-count`.
+
+**Regla de composición libre:** puedes componer componentes nuevos (matrices comparativas, tarjetas de decisión, drawers, timelines, KPI strips, command palettes) siempre que respeten los 4 pilares (radio 0, tokens reales `--color-white`/`--color-black`/`--font-family-heading`, contraste correcto y transiciones fluidas) y pasen `check_brand.js`.
 
 ## Flujo de trabajo
 
-1. **Detecta el stack** y abre la sección correspondiente de `references/frameworks.md`. Allí está el tema listo para MUI, Bootstrap, Tailwind, Flutter, Compose, React Native, gráficos, Mermaid, email y Office.
+1. **Define el formato y selecciona piezas** consultando `references/patterns.md` (arquitectura + componentes + presupuesto visual). Si el stack no es HTML/CSS puro, abre `references/frameworks.md`.
 2. **Instala la base antes de escribir componentes.**
-   - Web: copia `nter-tokens.css`, `nter-components.css` y `nter-components.js` al entregable (o enlaza los assets compartidos en `assets/styles/nter/` si está dentro del hub) y carga las fuentes, los logos de `assets/logos/` y `nter-symbol.svg` como favicon.
+   - Web: enlaza `nter-tokens.css`, `nter-components.css`, `nter-motion.css`, `nter-components.js` y `nter-motion.js` (desde `assets/styles/nter/` si está dentro del Hub, o copiados al entregable), carga Sora + Instrument Sans, logos desde `assets/logos/` y `nter-symbol.svg` como favicon.
    - Tailwind: añade además `assets/tailwind.preset.js`.
    - El resto de entornos: traslada los valores de `tokens.json`.
-3. **Construye con componentes y roles, no con hex sueltos.** En CSS propio usa `var(--color-…)`, `var(--spacing-…)` y `var(--font-…)`. Usa hex literales solo donde las variables no llegan (SVG de gráficos, emails, apps nativas), copiados de la tabla.
+3. **Construye con roles, claridad y movimiento — nunca sobrecargues.** Usa `var(--color-…)`, `var(--spacing-…)` y `var(--font-…)`, respeta el presupuesto de badges y evita navegación redundante.
 4. **Valida antes de entregar:**
    ```bash
    node .agents/skills/nter-design-system/scripts/check_brand.js <archivos-o-carpeta>

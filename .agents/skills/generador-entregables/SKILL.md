@@ -35,13 +35,13 @@ Antes de escribir el HTML del entregable:
 3. Si el usuario solo pidió un ajuste menor a un entregable existente, actualiza su spec existente en `openspec/specs/<slug>/spec.md` o crea un cambio delta en `openspec/changes/`.
 
 ### 3. Cargar y aplicar la skill del estilo seleccionado
-1. Lee el `SKILL.md` indicado en `skillPath` del estilo seleccionado en `styles/registry.json` (por ejemplo, `skill://nter-design-system` → `.agents/skills/nter-design-system/SKILL.md`) y verifica los nombres exactos de variables CSS en su archivo de tokens (p. ej. `nter-tokens.css` usa `--color-white`, `--color-black`, `--font-family-heading`, nunca `--color-gray-white`).
-2. Sigue al pie de la letra sus tokens, componentes, tipografía, logos y referencias (`references/components.md`, `references/frameworks.md`, etc.).
-3. **Diseña una arquitectura visual propia para el contenido del entregable**: NO recicles la plantilla del Hub (header blanco + `nds-heading--split` + 3 `nds-facts` vacíos). Elige el layout adecuado al formato:
-   - Comparativas / propuestas ejecutivas: portada oscura (`--color-black` + logo `on-dark`), tarjetas de decisión y matriz comparativa interactiva.
-   - Dashboards: barra lateral o rejilla densa de KPIs + gráficos/tablas filtrables.
-   - Informes largos / documentación: TOC fijo lateral (`nds-toc`) + narrativa con bloques `nds-highlight` y tablas.
-   - Presentaciones: secciones a pantalla completa con navegación por diapositiva.
+1. Lee el `SKILL.md` indicado en `skillPath` del estilo seleccionado en `styles/registry.json` (por ejemplo, `skill://nter-design-system` → `.agents/skills/nter-design-system/SKILL.md`) y su guía contextual de componentes (`references/patterns.md` si existe). Verifica siempre los nombres exactos de variables CSS en su archivo de tokens (`--color-white`, `--color-black`, `--font-family-heading`).
+2. Usa la guía contextual del estilo para seleccionar los componentes y la arquitectura adecuados al formato del entregable (comparativa ejecutiva, dashboard, informe largo, presentación, hub), aplicando su capa de movimiento/interacción (`nter-motion.css` + `nter-motion.js` cuando el estilo es `nter`).
+3. **Simplicidad y foco visual**:
+   - NO recicles la plantilla del Hub en los entregables.
+   - Evita menús superiores redundantes en páginas cortas (basta con marca + botón de vuelta al Hub y barra de progreso).
+   - Respeta el presupuesto de badges (máx. 1 badge principal por fila en tablas/matrices, máx. 2 en tarjetas) y mueve el detalle extenso a modales o drawers.
+   - Mantén OpenSpec y los enlaces al repositorio como infraestructura interna: NO los muestres en el Hub ni en los entregables salvo que el usuario lo pida expresamente.
 4. No mezcles reglas ni tokens de otros estilos.
 ### 4. Crear el entregable en su carpeta ordenada
 Estructura obligatoria por entregable:
