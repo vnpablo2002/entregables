@@ -86,14 +86,14 @@
     y += 8;
 
     table('ESCENARIO 1  |  DaTRix productivo en PRE', [
-      ['Enfoque', 'Menor tiempo y coste. Prescinde de entorno PRO para disponer antes de la versión productiva. Cubre las funcionalidades solicitadas, seguridad con identidades dedicadas, protección de secciones críticas y evaluación de agentes.'],
+      ['Enfoque', 'Menor tiempo y coste. Prescinde de entorno PRO para disponer antes de la versión productiva. Todos los MCP y agentes están en Caikem. Cubre las funcionalidades solicitadas, seguridad con identidades dedicadas, protección de secciones críticas y evaluación de agentes.'],
       ['Entornos', 'DEV + PRE'],
       ['Identidades', 'SPN PRE (DevOps y agentes)'],
       ['Prioridad', 'Time-to-market']
     ]);
     ensureSpace(40);
     table('ESCENARIO 2  |  DaTRix productivo en PRO', [
-      ['Enfoque', 'Más tiempo y coste para lograr segregación completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase, App Registry y aplicación en Corp-PRO. Incluye Key Vault en PRE y PRO.'],
+      ['Enfoque', 'Más tiempo y coste para lograr segregación completa DEV, PRE y PRO en agentes Foundry, MCP de Databricks, Lakebase, App Registry y aplicación en Corp-PRO. Todos los MCP y agentes están en Caikem. Incluye Key Vault en PRE y PRO.'],
       ['Entornos', 'DEV + PRE + PRO'],
       ['Identidades', 'SPN PRE + PRO + Corp'],
       ['Prioridad', 'Gobierno y aislamiento']
@@ -101,7 +101,7 @@
 
     sectionTitle('Contexto de la valoración', 'Avances y decisiones transversales');
     table('BASE CONSOLIDADA', [
-      ['Caikem', 'Adopción del entorno para desplegar agentes y el MCP de Databricks.'],
+      ['Caikem', 'Todos los MCP y agentes están en Caikem en ambos escenarios.'],
       ['Fallbacks', 'Mecanismos iniciales para deshacer pasos y proteger la usabilidad.'],
       ['SharePoint', 'Ficheros de contexto generados en cada evolución.'],
       ['Flujo', 'Trazabilidad y reducción de inconsistencias entre fases.']

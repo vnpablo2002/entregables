@@ -5,11 +5,11 @@
       title: "MCP Databricks",
       hasAssessment: true,
       proScopeType: "expanded",
-      preScope: "MCP Databricks de PRE.",
-      proScope: "MCP Databricks de PRE y MCP Databricks de PRO (hosteados por la plataforma Caikem).",
+      preScope: "MCP Databricks de PRE en Caikem.",
+      proScope: "MCP Databricks de PRE y PRO en Caikem.",
       summary: "Despliegue y consumo del servidor MCP de Databricks segregado por entorno dentro de la plataforma Caikem.",
       details: [
-        "La adopción del entorno Caikem para desplegar los agentes y el MCP de Databricks es uno de los avances clave ya conseguidos que habilitan esta subida a producción.",
+        "En ambos escenarios, todos los MCP y agentes están en Caikem, incluido el MCP de Databricks.",
         "En la valoración de estructura de DaTRix se recoge la necesidad de contar con MCP de Databricks en PRE/PRO para evitar compartir conexiones o mezclar entornos de pruebas con entorno productivo."
       ],
       highlights: [
@@ -17,7 +17,7 @@
         "En Escenario 2 se requiere separar DEV, PRE y PRO también en el MCP de Databricks."
       ],
       openQuestions: [
-        "¿Están disponibles los MCP de Databricks de PRE y PRO hosteados por Caikem? [Preguntar a Elías]"
+        "¿Están disponibles los MCP de Databricks de PRE y PRO en Caikem? [Preguntar a Elías]"
       ]
     },
     "lakebase": {
@@ -102,11 +102,11 @@
       hasAssessment: true,
       proScopeType: "exclusive",
       preScope: "No aplica en Escenario 1 (agentes en DEV/PRE de Caikem).",
-      proScope: "Desplegar y consumir agentes sobre Foundry en PRO (hosteados por la plataforma Caikem).",
-      summary: "Promoción de los agentes (como especificador-casos-uso e intake-casos-uso) al entorno Foundry de producción.",
+      proScope: "Desplegar y consumir agentes sobre Foundry en PRO de Caikem.",
+      summary: "Promoción de los agentes (como especificador-casos-uso e intake-casos-uso) al entorno Foundry de producción en Caikem.",
       details: [
         "Actualmente los agentes PROMPT 'especificador-casos-uso' e 'intake-casos-uso' ya viven en el Foundry de Caikem en DEV y PRE, además del sandbox de pruebas.",
-        "Para el Escenario 2 se requiere desplegarlos y consumirlos también en el Foundry de PRO para completar la separación DEV / PRE / PRO."
+        "Para el Escenario 2 se requiere desplegarlos y consumirlos también en el Foundry de PRO de Caikem para completar la separación DEV / PRE / PRO."
       ],
       highlights: [
         "Exclusivo del Escenario 2 (PRO).",
@@ -125,7 +125,7 @@
       proScope: "Incluido como funcionalidad core solicitada antes de salida productiva.",
       summary: "Módulo conversacional integrado en DaTRix para que usuarios funcionales generen y refinen especificaciones de casos de uso y evolutivos junto con la pipeline de normalización.",
       details: [
-        "Situación actual: existen dos agentes PROMPT en Foundry ('especificador-casos-uso' e 'intake-casos-uso', en DEV, PRE y sandbox). El especificador en Marketplace genera un primer boceto pero sin el nivel de detalle técnico óptimo; el intake revisa la documentación e indica qué falta.",
+        "Situación actual: existen dos agentes PROMPT en Foundry de Caikem ('especificador-casos-uso' e 'intake-casos-uso', en DEV, PRE y sandbox). El especificador en Marketplace genera un primer boceto pero sin el nivel de detalle técnico óptimo; el intake revisa la documentación e indica qué falta.",
         "Flujo propuesto al crear un caso de uso: insertar el módulo justo al inicio (donde hoy se selecciona la carpeta SharePoint) para partir de documentos existentes o generarlos desde cero mediante chat guiado por apartados que escribe los ficheros por detrás en SharePoint (creando nueva carpeta si se parte de cero).",
         "Revisión en dos niveles con intake + pipeline de normalización: si todo está listo se genera el handoff. Si faltan detalles no bloqueantes, el usuario puede volver al chat o continuar; si son bloqueantes, solo se permite volver al chat. Si ya había documentación, se lanza primero la normalización para iterar en chat sobre el feedback real.",
         "Evolución técnica: pasar 'intake-casos-uso' a agente de tipo hosted (preguntar, editar ficheros, lanzar normalización y repreguntar según intake.md) y evolucionar la pipeline de normalización para que conozca las plantillas obligatorias.",

@@ -20,6 +20,11 @@ The deliverable SHALL present both deployment scenarios for DaTRix side by side 
 - **WHEN** el usuario abre el entregable
 - **THEN** visualiza ambos escenarios organizados en sus 5 bloques (`A. Infraestructura`, `B. Funcionalidades Caso de Uso`, `C. Funcionalidades BI`, `D. Funcionalidades Comunes`, `E. Nice-to-have`), destacando visualmente los ítems exclusivos de PRO y las preguntas abiertas pendientes.
 
+#### Scenario: MCP y agentes en Caikem
+- **WHEN** se consulta cualquiera de las dos propuestas
+- **THEN** se indica que todos los MCP y agentes están en Caikem; los entornos previstos siguen siendo PRE para el primer escenario y PRE y PRO para el segundo.
+- **AND** la ubicación confirmada no implica por sí sola que esté confirmada la disponibilidad de cada recurso por entorno.
+
 #### Scenario: Key Vault confirmado en PRO
 - **WHEN** se compara Key Vault entre escenarios
 - **THEN** el Escenario 1 incluye Key Vault en PRE y el Escenario 2 lo requiere en PRE y PRO; se muestra como ampliación en PRO, sin pregunta pendiente de confirmación.
